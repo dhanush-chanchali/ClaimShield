@@ -24,7 +24,7 @@ jobs:
           docker build -f infra/docker/Dockerfile.model -t claimshield-model:ci .
 
       - name: Scan Gateway image with Trivy (CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "claimshield-gateway:ci"
           format: "table"
@@ -33,7 +33,7 @@ jobs:
           severity: "CRITICAL,HIGH"
 
       - name: Scan repository for misconfigurations and hardcoded secrets
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -58,8 +58,7 @@ jobs:
 
       - name: Run tfsec AWS Terraform Scan
         uses: aquasecurity/tfsec-action@v1.0.3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           working_directory: infra/terraform
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           soft_fail: false
