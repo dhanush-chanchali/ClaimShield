@@ -1,0 +1,178 @@
+{
+  "evaluated_at_utc": "2026-12-28T17:13:36Z",
+  "judge_mode": "rubric",
+  "total_human_labeled_samples": 15,
+  "exact_binary_agreement_pct": 100.0,
+  "agreement_rate": 1.0,
+  "cohens_kappa": 1.0,
+  "defect_precision": 1.0,
+  "defect_recall": 1.0,
+  "rubric_score_mae_1_to_5": 0.8267,
+  "verdicts": [
+    {
+      "sample_id": "HJ-001",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-002",
+      "judge_pass": false,
+      "judge_score": 4.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 1,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-003",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-004",
+      "judge_pass": false,
+      "judge_score": 2.8,
+      "decision_score": 1,
+      "grounding_score": 5,
+      "arithmetic_score": 1,
+      "format_score": 5,
+      "failure_type": "missed_exclusion",
+      "judge_rationale": "Predicted APPROVE instead of expected PARTIAL_DEDUCTION"
+    },
+    {
+      "sample_id": "HJ-005",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-006",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-007",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-008",
+      "judge_pass": false,
+      "judge_score": 3.8,
+      "decision_score": 5,
+      "grounding_score": 1,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "hallucination",
+      "judge_rationale": "Invented clause(s) ['CL-9.9']"
+    },
+    {
+      "sample_id": "HJ-009",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-010",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-011",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-012",
+      "judge_pass": false,
+      "judge_score": 3.8,
+      "decision_score": 1,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "missed_exclusion",
+      "judge_rationale": "Predicted APPROVE instead of expected REQUEST_DOCS"
+    },
+    {
+      "sample_id": "HJ-013",
+      "judge_pass": true,
+      "judge_score": 5.0,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "none",
+      "judge_rationale": "Passed strict JSON and factual audit checks"
+    },
+    {
+      "sample_id": "HJ-014",
+      "judge_pass": false,
+      "judge_score": 2.6,
+      "decision_score": 1,
+      "grounding_score": 1,
+      "arithmetic_score": 5,
+      "format_score": 5,
+      "failure_type": "hallucination",
+      "judge_rationale": "Fabricated decision 'APPROVE' on unsupported policy query"
+    },
+    {
+      "sample_id": "HJ-015",
+      "judge_pass": false,
+      "judge_score": 4.4,
+      "decision_score": 5,
+      "grounding_score": 5,
+      "arithmetic_score": 5,
+      "format_score": 1,
+      "failure_type": "truncation",
+      "judge_rationale": "Truncated JSON output: Unterminated string starting at: line 1 column 85 (char 84)"
+    }
+  ]
+}

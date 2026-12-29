@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimshield"
+version = "1.0.0"
+description = "ClaimShield — AI Health Insurance Policy & Hospital Bill Auditor (Course 25CS2207E, Release v1.0 / CO6)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "ClaimShield Engineering Team (25CS2207E)" }
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "pymongo>=4.7.0",
+    "python-dotenv>=1.0.1",
+    "sentencepiece>=0.2.0",
+    "torch>=2.3.0",
+    "transformers>=4.41.0",
+    "matplotlib>=3.9.0",
+    "reportlab>=4.2.0",
+    "pdfplumber>=0.11.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.5.0",
+    "fastapi>=0.111.0",
+    "python-multipart>=0.0.9",
+    "uvicorn>=0.30.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+    "tiktoken>=0.7.0",
+    "pyyaml>=6.0",
+]
+# Forwarding traces to Langfuse; without it they are written to logs/ instead.
+observability = [
+    "langfuse>=2.50,<3",
+]
+
+[tool.setuptools.packages.find]
+include = ["services*", "evals*", "mcp_server*", "prompts*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

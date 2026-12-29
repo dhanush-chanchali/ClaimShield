@@ -1,0 +1,63 @@
+name: ClaimShield Container & IaC Security CI (v1.0)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  trivy-container-and-fs-scan:
+    name: Trivy Container & Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build hardened ClaimShield Gateway container
+        run: |
+          docker build -f infra/docker/Dockerfile.gateway -t claimshield-gateway:ci .
+          docker build -f infra/docker/Dockerfile.rag -t claimshield-rag:ci .
+          docker build -f infra/docker/Dockerfile.model -t claimshield-model:ci .
+
+      - name: Scan Gateway image with Trivy (CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "claimshield-gateway:ci"
+          format: "table"
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: "CRITICAL,HIGH"
+
+      - name: Scan repository for misconfigurations and hardcoded secrets
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret,misconfig"
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: "CRITICAL,HIGH"
+
+  iac-terraform-security-scan:
+    name: Checkov & tfsec AWS Terraform Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Checkov IaC Security Scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra/terraform
+          framework: terraform
+          soft_fail: false
+
+      - name: Run tfsec AWS Terraform Scan
+        uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: infra/terraform
+          soft_fail: false

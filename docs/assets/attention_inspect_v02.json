@@ -1,0 +1,102 @@
+{
+  "model_name": "google-bert/bert-base-uncased",
+  "layer_index": 8,
+  "clause": "If room rent exceeds one percent of sum insured, proportionate deduction applies to surgeon fees, while diabetes carries a thirty-six month waiting period.",
+  "words": [
+    "if",
+    "room",
+    "rent",
+    "exceeds",
+    "one",
+    "percent",
+    "of",
+    "sum",
+    "insured",
+    ",",
+    "proportionate",
+    "deduction",
+    "applies",
+    "to",
+    "surgeon",
+    "fees",
+    ",",
+    "while",
+    "diabetes",
+    "carries",
+    "a",
+    "thirty",
+    "-",
+    "six",
+    "month",
+    "waiting",
+    "period",
+    "."
+  ],
+  "top_links_room_rent": [
+    [
+      "insured",
+      0.1148
+    ],
+    [
+      "of",
+      0.0805
+    ],
+    [
+      "diabetes",
+      0.061
+    ],
+    [
+      "sum",
+      0.0588
+    ],
+    [
+      "exceeds",
+      0.0561
+    ],
+    [
+      "surgeon",
+      0.051
+    ]
+  ],
+  "top_links_waiting_period": [
+    [
+      "month",
+      0.086
+    ],
+    [
+      "while",
+      0.0717
+    ],
+    [
+      "thirty",
+      0.0704
+    ],
+    [
+      "carries",
+      0.061
+    ],
+    [
+      "a",
+      0.0521
+    ],
+    [
+      "diabetes",
+      0.046
+    ]
+  ],
+  "plot_path": "/Users/dhanush/Desktop/GAAPE project!!!/ClaimSheild/docs/assets/attention_heatmap_v02.png",
+  "custom_pytorch_mha_check": {
+    "output_shape": [
+      1,
+      10,
+      64
+    ],
+    "weights_shape": [
+      1,
+      4,
+      10,
+      10
+    ],
+    "max_future_leakage_under_causal_mask": 0.0
+  }
+}

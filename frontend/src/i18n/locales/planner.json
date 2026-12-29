@@ -1,0 +1,767 @@
+{
+  "en": {
+    "covered": {
+      "room": {
+        "title": "Room and nursing",
+        "detail": "Room rent, boarding and nursing"
+      },
+      "icu": {
+        "title": "ICU",
+        "detail": "Intensive care bed charges"
+      },
+      "doctor": {
+        "title": "Doctors and surgeon",
+        "detail": "Surgeon, anaesthetist and specialist fees"
+      },
+      "ot": {
+        "title": "Operation theatre",
+        "detail": "Operation theatre charges"
+      },
+      "diagnostics": {
+        "title": "Tests and scans",
+        "detail": "Lab tests and scans during your stay"
+      },
+      "medicines": {
+        "title": "Medicines",
+        "detail": "Pharmacy medicines during your stay"
+      },
+      "implants": {
+        "title": "Implants",
+        "detail": "Stents, plates and similar items placed during surgery"
+      },
+      "pre_post": {
+        "title": "Before and after hospital",
+        "detail": "Tests before admission and medicines after discharge"
+      },
+      "ambulance": {
+        "title": "Ambulance",
+        "detail": "Ambulance to the hospital"
+      },
+      "day_care": {
+        "title": "Day-care procedures",
+        "detail": "Listed treatments that need less than 24 hours"
+      },
+      "consumables_rider": {
+        "title": "Medical disposables",
+        "detail": "Gloves, masks and gauze, only if your schedule shows this endorsement as active"
+      }
+    },
+    "notes": {
+      "up_to_day": "Up to {cap_inr} a day",
+      "percent_day": "{percent}% of your sum insured a day",
+      "no_daily_limit": "No daily limit",
+      "no_room_cut": "Not reduced if your room is over the limit",
+      "cut_with_room": "Reduced if your room is over the limit",
+      "pre_post_days": "{pre_days} days before, {post_days} days after",
+      "up_to_claim": "Up to {limit_inr} per claim",
+      "waiting_applies": "Waiting periods still apply",
+      "within_sum_insured": "Within your sum insured",
+      "see_policy": "See the policy wording for the limit",
+      "see_schedule": "The limit is on your policy schedule"
+    },
+    "not_covered": {
+      "waiting_procedure": {
+        "title": "{procedure}, if your policy is new",
+        "reason": "Not paid until {months} months after your policy started"
+      },
+      "room_excess": {
+        "title": "Room rent above your limit",
+        "reason": "You pay everything over {cap_inr} a day"
+      },
+      "consumables": {
+        "title": "Disposable items",
+        "reason": "Gloves, masks, sanitizer and other IRDAI List-I items are not paid"
+      },
+      "consumables_unless_rider": {
+        "title": "Disposable items",
+        "reason": "Gloves, masks, sanitizer and other IRDAI List-I items are not paid unless your consumables rider is active"
+      },
+      "registration": {
+        "title": "Admission and registration charges",
+        "reason": "Listed as non-payable"
+      },
+      "non_medical": {
+        "title": "Meals, toiletries and housekeeping",
+        "reason": "Non-medical items are not paid"
+      },
+      "cosmetic": {
+        "title": "Cosmetic surgery",
+        "reason": "Permanently excluded"
+      },
+      "dental": {
+        "title": "Dental work",
+        "reason": "Not paid unless an accident caused it"
+      },
+      "experimental": {
+        "title": "Experimental treatment",
+        "reason": "Unproven therapies are excluded"
+      },
+      "self_inflicted": {
+        "title": "Self-inflicted injury",
+        "reason": "Permanently excluded"
+      },
+      "outside_india": {
+        "title": "Treatment outside India",
+        "reason": "Only treatment within India is covered"
+      },
+      "maternity": {
+        "title": "Maternity and delivery",
+        "reason": "Excluded by this policy"
+      },
+      "ambulance": {
+        "title": "Ambulance",
+        "reason": "Marked as not covered"
+      },
+      "investigation": {
+        "title": "Tests only, without treatment",
+        "reason": "Admission just for check-ups or tests is not paid"
+      },
+      "rest_cure": {
+        "title": "Rest cure and respite care",
+        "reason": "Care without active treatment is not paid"
+      },
+      "obesity": {
+        "title": "Weight-loss treatment",
+        "reason": "Not paid unless strict medical conditions are met"
+      },
+      "gender_change": {
+        "title": "Gender change treatment",
+        "reason": "Excluded by this policy"
+      },
+      "hazardous_sports": {
+        "title": "Injury from professional or hazardous sports",
+        "reason": "Excluded by this policy"
+      },
+      "breach_of_law": {
+        "title": "Injury while committing a crime",
+        "reason": "Excluded by this policy"
+      },
+      "excluded_providers": {
+        "title": "Hospitals the insurer has barred",
+        "reason": "Check that your hospital is not on the insurer's excluded list"
+      },
+      "substance_abuse": {
+        "title": "Alcohol or drug abuse treatment",
+        "reason": "Excluded by this policy"
+      },
+      "health_spas": {
+        "title": "Spas and nature-cure clinics",
+        "reason": "Excluded by this policy"
+      },
+      "supplements": {
+        "title": "Supplements without a prescription",
+        "reason": "Vitamins and tonics are paid only when prescribed as part of treatment"
+      },
+      "refractive_error": {
+        "title": "Eyesight correction",
+        "reason": "Not paid below the power stated in the policy"
+      },
+      "infertility": {
+        "title": "Infertility and sterility treatment",
+        "reason": "Excluded by this policy"
+      }
+    },
+    "warnings": {
+      "initial_wait": "New illnesses: {days}-day wait",
+      "specific_wait": "Listed surgeries: {months}-month wait",
+      "ped_wait": "Pre-existing disease: {months}-month wait",
+      "maternity_wait": "Maternity: {months}-month wait",
+      "sub_limit": "{concept}: up to {limit_inr}",
+      "sub_limit_eye": "{concept}: up to {limit_inr} per eye",
+      "sub_limit_percent": "{concept}: up to {percent}% of your sum insured",
+      "copay": "Co-pay: you pay {percent}%",
+      "copay_age": "Co-pay: {percent}% from age {age}",
+      "specific_wait_days": "Listed conditions: {days}-day wait",
+      "initial_waived": "New illnesses: no waiting period",
+      "specific_waived": "Listed surgeries: no waiting period",
+      "ped_waived": "Pre-existing disease: no waiting period"
+    },
+    "concepts": {
+      "cataract": "Cataract surgery",
+      "joint_replacement": "Joint replacement",
+      "robotic_knee": "Robotic knee replacement",
+      "robotic_surgery": "Robotic surgery",
+      "hernia": "Hernia surgery",
+      "gallstones": "Gallstone surgery",
+      "kidney_stones": "Kidney stone treatment",
+      "maternity": "Maternity"
+    },
+    "checklist": {
+      "preauth_timing": "Ask for cashless approval now. Your policy wants {planned_hours} hours' notice for a planned admission, or a request within {emergency_hours} hours in an emergency. If you go in tomorrow, call today.",
+      "preauth": "Call your insurer or the hospital's insurance (TPA) desk today and ask for cashless approval.",
+      "room_category": "Ask the insurance (TPA) desk to confirm in writing that your room costs {cap_inr} a day or less.",
+      "room_category_unknown": "Ask your insurer for your daily room limit, then confirm the room price with the insurance (TPA) desk.",
+      "policy_start": "Check when your policy first started, so you know which waiting periods are over.",
+      "estimate": "Get a written cost estimate from the hospital's billing desk.",
+      "id_card": "Pack your policy or health card, a photo ID, and passport photos.",
+      "doctor_note": "Bring the doctor's admission note with the diagnosis and planned treatment.",
+      "past_records": "Bring past prescriptions, test reports and discharge papers.",
+      "discharge_docs": "Before you leave, collect the stamped final bill, signed discharge summary and pharmacy bills with batch numbers."
+    },
+    "not_stated": {
+      "sum_insured": "Sum insured",
+      "room_cap": "Daily room limit",
+      "icu_cap": "Daily ICU limit",
+      "copay": "Co-pay",
+      "waiting_periods": "Waiting periods",
+      "pre_post": "Costs before and after hospital",
+      "ambulance": "Ambulance",
+      "day_care": "Day-care procedures",
+      "cosmetic_dental": "Cosmetic and dental treatment",
+      "preauth": "Cashless approval timing"
+    },
+    "refusal": "“{procedure}” is not mentioned in this policy. We have not assumed that it is covered or guessed a limit. Ask your insurer before you are admitted.",
+    "details": {
+      "policy_name": "Policy",
+      "insurer": "Insurer",
+      "uin": "Product code (UIN)",
+      "policy_number": "Policy number",
+      "policyholder": "Policyholder",
+      "insured_person": "Insured person",
+      "period": "Policy period",
+      "first_start": "First policy start",
+      "persons_covered": "People covered",
+      "cover_type": "Cover type",
+      "premium": "Premium",
+      "tpa": "Claims handler (TPA)",
+      "nominee": "Nominee"
+    },
+    "excluded": "This policy excludes “{procedure}”, so the estimate assumes the insurer pays nothing. Read the clause and ask your insurer before you are admitted.",
+    "chat": {
+      "not_found": "I could not find this in the uploaded policy PDF.",
+      "blocked": "I can only answer questions about your policy. That request was blocked.",
+      "found": "The policy says this. Check the quoted lines below.",
+      "found_excluded": "The policy lists this as excluded or not payable. Check the quoted lines below.",
+      "room_amount": "Room rent is limited to {cap_inr} per day.",
+      "formula": "That is {percent}% of the sum insured of {sum_inr}.",
+      "room_percent": "Room rent is limited to {percent}% of your sum insured per day.",
+      "at_most": "It can be at most {cap_inr} a day.",
+      "any_room": "The policy places no limit on the room you choose.",
+      "room_category": "Your eligible room type is: {category}.",
+      "proportionate": "A costlier room also reduces doctor and surgery fees.",
+      "icu_amount": "ICU charges are limited to {cap_inr} per day.",
+      "icu_percent": "ICU charges are limited to {percent}% of your sum insured per day.",
+      "icu_no_limit": "There is no daily limit on ICU charges.",
+      "copay": "You pay {percent}% of the admissible claim as co-pay.",
+      "copay_age": "A {percent}% co-pay applies from age {age}.",
+      "sum_insured": "The sum insured is {sum_inr}.",
+      "according": ""
+    },
+    "room_category": {
+      "any_room": "Any room",
+      "single_private_ac": "Single private AC room",
+      "twin_sharing": "Twin-sharing room",
+      "shared": "Shared room"
+    }
+  },
+  "te": {
+    "covered": {
+      "room": {
+        "title": "గది, నర్సింగ్",
+        "detail": "గది అద్దె, భోజన వసతి, నర్సింగ్"
+      },
+      "icu": {
+        "title": "ICU",
+        "detail": "ICU బెడ్ ఛార్జీలు"
+      },
+      "doctor": {
+        "title": "డాక్టర్లు, సర్జన్",
+        "detail": "సర్జన్, మత్తు డాక్టర్, స్పెషలిస్ట్ ఫీజులు"
+      },
+      "ot": {
+        "title": "ఆపరేషన్ థియేటర్",
+        "detail": "ఆపరేషన్ థియేటర్ ఛార్జీలు"
+      },
+      "diagnostics": {
+        "title": "పరీక్షలు, స్కాన్‌లు",
+        "detail": "ఆసుపత్రిలో ఉన్నప్పుడు చేసే ల్యాబ్ పరీక్షలు, స్కాన్‌లు"
+      },
+      "medicines": {
+        "title": "మందులు",
+        "detail": "ఆసుపత్రిలో ఉన్నప్పుడు వాడే మందులు"
+      },
+      "implants": {
+        "title": "ఇంప్లాంట్లు",
+        "detail": "ఆపరేషన్‌లో అమర్చే స్టెంట్లు, ప్లేట్లు వంటివి"
+      },
+      "pre_post": {
+        "title": "ఆసుపత్రికి ముందు, తర్వాత",
+        "detail": "చేరడానికి ముందు పరీక్షలు, డిశ్చార్జ్ తర్వాత మందులు"
+      },
+      "ambulance": {
+        "title": "అంబులెన్స్",
+        "detail": "ఆసుపత్రికి తీసుకెళ్లే అంబులెన్స్"
+      },
+      "day_care": {
+        "title": "డే-కేర్ చికిత్సలు",
+        "detail": "24 గంటలలోపు పూర్తయ్యే, పాలసీలో ఉన్న చికిత్సలు"
+      },
+      "consumables_rider": {
+        "title": "వైద్య డిస్పోజబుల్స్",
+        "detail": "గ్లోవ్స్, మాస్కులు, గాజు; మీ పాలసీ షెడ్యూల్‌లో ఈ ఎండార్స్‌మెంట్ అమల్లో ఉంటేనే"
+      }
+    },
+    "notes": {
+      "up_to_day": "రోజుకు {cap_inr} వరకు",
+      "percent_day": "రోజుకు బీమా మొత్తంలో {percent}%",
+      "no_daily_limit": "రోజువారీ పరిమితి లేదు",
+      "no_room_cut": "గది పరిమితి దాటినా ఇందులో కోత లేదు",
+      "cut_with_room": "గది పరిమితి దాటితే ఇందులోనూ కోత పడుతుంది",
+      "pre_post_days": "ముందు {pre_days} రోజులు, తర్వాత {post_days} రోజులు",
+      "up_to_claim": "ఒక్కో క్లెయిమ్‌కు {limit_inr} వరకు",
+      "waiting_applies": "వెయిటింగ్ పీరియడ్ వర్తిస్తుంది",
+      "within_sum_insured": "బీమా మొత్తం లోపు",
+      "see_policy": "పరిమితి కోసం పాలసీ చూడండి",
+      "see_schedule": "పరిమితి మీ పాలసీ షెడ్యూల్‌లో ఉంటుంది"
+    },
+    "not_covered": {
+      "waiting_procedure": {
+        "title": "{procedure} (పాలసీ కొత్తదైతే)",
+        "reason": "పాలసీ మొదలైన {months} నెలల వరకు చెల్లించరు"
+      },
+      "room_excess": {
+        "title": "పరిమితికి మించిన గది అద్దె",
+        "reason": "రోజుకు {cap_inr} దాటిన మొత్తం మీరే చెల్లించాలి"
+      },
+      "consumables": {
+        "title": "డిస్పోజబుల్ వస్తువులు",
+        "reason": "గ్లోవ్స్, మాస్కులు, శానిటైజర్ వంటి IRDAI List-I వస్తువులకు చెల్లించరు"
+      },
+      "consumables_unless_rider": {
+        "title": "డిస్పోజబుల్ వస్తువులు",
+        "reason": "గ్లోవ్స్, మాస్కులు, శానిటైజర్ వంటి IRDAI List-I వస్తువులకు కన్జ్యూమబుల్స్ రైడర్ అమల్లో ఉంటేనే చెల్లిస్తారు"
+      },
+      "registration": {
+        "title": "అడ్మిషన్, రిజిస్ట్రేషన్ ఛార్జీలు",
+        "reason": "చెల్లించని వాటి జాబితాలో ఉన్నాయి"
+      },
+      "non_medical": {
+        "title": "భోజనం, టాయిలెట్ సామగ్రి, శుభ్రత",
+        "reason": "వైద్యానికి సంబంధం లేని వాటికి చెల్లించరు"
+      },
+      "cosmetic": {
+        "title": "అందం కోసం చేసే సర్జరీ",
+        "reason": "ఎప్పటికీ బీమా వర్తించదు"
+      },
+      "dental": {
+        "title": "పళ్ల చికిత్స",
+        "reason": "ప్రమాదం వల్ల అయితే తప్ప చెల్లించరు"
+      },
+      "experimental": {
+        "title": "ప్రయోగాత్మక చికిత్స",
+        "reason": "నిరూపితం కాని చికిత్సలకు బీమా వర్తించదు"
+      },
+      "self_inflicted": {
+        "title": "తనకు తాను చేసుకున్న గాయం",
+        "reason": "ఎప్పటికీ బీమా వర్తించదు"
+      },
+      "outside_india": {
+        "title": "భారత్ వెలుపల చికిత్స",
+        "reason": "భారత్‌లో చేసే చికిత్సకే బీమా వర్తిస్తుంది"
+      },
+      "maternity": {
+        "title": "ప్రసూతి, డెలివరీ",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "ambulance": {
+        "title": "అంబులెన్స్",
+        "reason": "బీమా వర్తించదని రాసి ఉంది"
+      },
+      "investigation": {
+        "title": "చికిత్స లేకుండా పరీక్షలు మాత్రమే",
+        "reason": "కేవలం చెకప్ లేదా పరీక్షల కోసం చేరితే చెల్లించరు"
+      },
+      "rest_cure": {
+        "title": "విశ్రాంతి కోసం ఆసుపత్రిలో ఉండటం",
+        "reason": "చికిత్స లేని సంరక్షణకు చెల్లించరు"
+      },
+      "obesity": {
+        "title": "బరువు తగ్గించే చికిత్స",
+        "reason": "కఠినమైన వైద్య షరతులు ఉంటేనే చెల్లిస్తారు"
+      },
+      "gender_change": {
+        "title": "లింగ మార్పిడి చికిత్స",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "hazardous_sports": {
+        "title": "వృత్తిపరమైన లేదా ప్రమాదకర క్రీడల్లో గాయం",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "breach_of_law": {
+        "title": "నేరం చేస్తూ అయిన గాయం",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "excluded_providers": {
+        "title": "బీమా కంపెనీ నిషేధించిన ఆసుపత్రులు",
+        "reason": "మీ ఆసుపత్రి ఆ జాబితాలో లేదని చూసుకోండి"
+      },
+      "substance_abuse": {
+        "title": "మద్యం, మాదకద్రవ్యాల వ్యసన చికిత్స",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "health_spas": {
+        "title": "స్పాలు, ప్రకృతి చికిత్స కేంద్రాలు",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      },
+      "supplements": {
+        "title": "చీటీ లేని సప్లిమెంట్లు",
+        "reason": "చికిత్సలో భాగంగా డాక్టర్ రాస్తేనే విటమిన్లు, టానిక్‌లకు చెల్లిస్తారు"
+      },
+      "refractive_error": {
+        "title": "చూపు సరిచేసే చికిత్స",
+        "reason": "పాలసీలో చెప్పిన పవర్ కంటే తక్కువైతే చెల్లించరు"
+      },
+      "infertility": {
+        "title": "సంతానలేమి చికిత్స",
+        "reason": "ఈ పాలసీలో బీమా వర్తించదు"
+      }
+    },
+    "warnings": {
+      "initial_wait": "కొత్త జబ్బులు: {days} రోజుల వెయిటింగ్",
+      "specific_wait": "జాబితాలోని సర్జరీలు: {months} నెలల వెయిటింగ్",
+      "ped_wait": "ముందే ఉన్న జబ్బు: {months} నెలల వెయిటింగ్",
+      "maternity_wait": "ప్రసూతి: {months} నెలల వెయిటింగ్",
+      "sub_limit": "{concept}: {limit_inr} వరకు",
+      "sub_limit_eye": "{concept}: ఒక్కో కంటికి {limit_inr} వరకు",
+      "sub_limit_percent": "{concept}: బీమా మొత్తంలో {percent}% వరకు",
+      "copay": "కో-పే: {percent}% మీరు చెల్లించాలి",
+      "copay_age": "కో-పే: {age} ఏళ్ల నుంచి {percent}%",
+      "specific_wait_days": "జాబితాలోని జబ్బులు: {days} రోజుల వెయిటింగ్",
+      "initial_waived": "కొత్త జబ్బులు: వెయిటింగ్ లేదు",
+      "specific_waived": "జాబితాలోని సర్జరీలు: వెయిటింగ్ లేదు",
+      "ped_waived": "ముందే ఉన్న జబ్బు: వెయిటింగ్ లేదు"
+    },
+    "concepts": {
+      "cataract": "కంటి శుక్లం ఆపరేషన్",
+      "joint_replacement": "కీళ్ల మార్పిడి",
+      "robotic_knee": "రోబోటిక్ మోకాలి మార్పిడి",
+      "robotic_surgery": "రోబోటిక్ సర్జరీ",
+      "hernia": "హెర్నియా ఆపరేషన్",
+      "gallstones": "పిత్తాశయ రాళ్ల ఆపరేషన్",
+      "kidney_stones": "కిడ్నీ రాళ్ల చికిత్స",
+      "maternity": "ప్రసూతి"
+    },
+    "checklist": {
+      "preauth_timing": "క్యాష్‌లెస్ అనుమతి ఇప్పుడే అడగండి. ముందుగా నిర్ణయించిన అడ్మిషన్‌కు {planned_hours} గంటల ముందు, అత్యవసరమైతే {emergency_hours} గంటల లోపు తెలియజేయాలని మీ పాలసీ చెబుతోంది. రేపే చేరుతుంటే ఈరోజే ఫోన్ చేయండి.",
+      "preauth": "మీ బీమా కంపెనీకి లేదా ఆసుపత్రి బీమా (TPA) డెస్క్‌కు ఈరోజే ఫోన్ చేసి క్యాష్‌లెస్ అనుమతి అడగండి.",
+      "room_category": "మీ గది అద్దె రోజుకు {cap_inr} లేదా అంతకంటే తక్కువని బీమా (TPA) డెస్క్ నుంచి రాతపూర్వకంగా తీసుకోండి.",
+      "room_category_unknown": "మీ రోజువారీ గది పరిమితి ఎంతో బీమా కంపెనీని అడగండి, ఆ తర్వాత గది ధరను బీమా (TPA) డెస్క్‌తో నిర్ధారించుకోండి.",
+      "policy_start": "మీ పాలసీ మొదట ఎప్పుడు మొదలైందో చూడండి. ఏ వెయిటింగ్ పీరియడ్ పూర్తయిందో తెలుస్తుంది.",
+      "estimate": "ఆసుపత్రి బిల్లింగ్ డెస్క్ నుంచి ఖర్చు అంచనాను రాతపూర్వకంగా తీసుకోండి.",
+      "id_card": "పాలసీ లేదా హెల్త్ కార్డు, ఫోటో గుర్తింపు కార్డు, పాస్‌పోర్ట్ ఫోటోలు పెట్టుకోండి.",
+      "doctor_note": "జబ్బు, చేయబోయే చికిత్స రాసి ఉన్న డాక్టర్ అడ్మిషన్ నోట్ తీసుకెళ్లండి.",
+      "past_records": "పాత మందుల చీటీలు, పరీక్ష రిపోర్టులు, డిశ్చార్జ్ పత్రాలు తీసుకెళ్లండి.",
+      "discharge_docs": "ఇంటికి వెళ్లే ముందు ముద్ర ఉన్న తుది బిల్లు, సంతకం చేసిన డిశ్చార్జ్ సమ్మరీ, బ్యాచ్ నంబర్లున్న మందుల బిల్లులు తీసుకోండి."
+    },
+    "not_stated": {
+      "sum_insured": "బీమా మొత్తం",
+      "room_cap": "రోజువారీ గది పరిమితి",
+      "icu_cap": "రోజువారీ ICU పరిమితి",
+      "copay": "కో-పే",
+      "waiting_periods": "వెయిటింగ్ పీరియడ్లు",
+      "pre_post": "ఆసుపత్రికి ముందు, తర్వాతి ఖర్చులు",
+      "ambulance": "అంబులెన్స్",
+      "day_care": "డే-కేర్ చికిత్సలు",
+      "cosmetic_dental": "కాస్మెటిక్, పళ్ల చికిత్స",
+      "preauth": "క్యాష్‌లెస్ అనుమతి సమయం"
+    },
+    "refusal": "“{procedure}” గురించి ఈ పాలసీలో ఎక్కడా లేదు. బీమా వర్తిస్తుందని మేము అనుకోలేదు, పరిమితినీ ఊహించలేదు. ఆసుపత్రిలో చేరే ముందు మీ బీమా కంపెనీని అడగండి.",
+    "details": {
+      "policy_name": "పాలసీ",
+      "insurer": "బీమా కంపెనీ",
+      "uin": "ప్రొడక్ట్ కోడ్ (UIN)",
+      "policy_number": "పాలసీ నంబర్",
+      "policyholder": "పాలసీదారు",
+      "insured_person": "బీమా ఉన్న వ్యక్తి",
+      "period": "పాలసీ కాలం",
+      "first_start": "పాలసీ మొదట మొదలైన తేదీ",
+      "persons_covered": "బీమా ఉన్నవారి సంఖ్య",
+      "cover_type": "కవర్ రకం",
+      "premium": "ప్రీమియం",
+      "tpa": "క్లెయిమ్‌లు చూసే సంస్థ (TPA)",
+      "nominee": "నామినీ"
+    },
+    "excluded": "“{procedure}”కు ఈ పాలసీలో బీమా వర్తించదు. అందుకే బీమా ఏమీ చెల్లించదని భావించి లెక్క వేశాం. నిబంధన చదివి, ఆసుపత్రిలో చేరే ముందు మీ బీమా కంపెనీని అడగండి.",
+    "chat": {
+      "not_found": "అప్‌లోడ్ చేసిన పాలసీ PDFలో ఈ సమాచారం కనిపించలేదు.",
+      "blocked": "నేను మీ పాలసీ గురించిన ప్రశ్నలకు మాత్రమే జవాబు ఇవ్వగలను. ఆ అభ్యర్థనను నిలిపివేశాం.",
+      "found": "దీని గురించి ఇలా ఉంది. కింద చూపిన పంక్తులు చూడండి.",
+      "found_excluded": "దీనికి బీమా వర్తించదు. కింద చూపిన పంక్తులు చూడండి.",
+      "room_amount": "గది అద్దె పరిమితి రోజుకు {cap_inr}.",
+      "formula": "అంటే {sum_inr} బీమా మొత్తంలో {percent}%.",
+      "room_percent": "గది అద్దె పరిమితి రోజుకు మీ బీమా మొత్తంలో {percent}%.",
+      "at_most": "అది రోజుకు {cap_inr} మించదు.",
+      "any_room": "మీరు ఎంచుకునే గదిపై పాలసీలో పరిమితి లేదు.",
+      "room_category": "మీకు అర్హత ఉన్న గది రకం: {category}.",
+      "proportionate": "ఖరీదైన గది తీసుకుంటే డాక్టర్, సర్జరీ ఫీజుల్లో కూడా కోత పడుతుంది.",
+      "icu_amount": "ICU ఛార్జీల పరిమితి రోజుకు {cap_inr}.",
+      "icu_percent": "ICU ఛార్జీల పరిమితి రోజుకు మీ బీమా మొత్తంలో {percent}%.",
+      "icu_no_limit": "ICU ఛార్జీలకు రోజువారీ పరిమితి లేదు.",
+      "copay": "అంగీకరించిన క్లెయిమ్‌లో {percent}% మీరే కో-పేగా చెల్లించాలి.",
+      "copay_age": "{age} ఏళ్ల నుంచి {percent}% కో-పే వర్తిస్తుంది.",
+      "sum_insured": "బీమా మొత్తం {sum_inr}.",
+      "according": "అప్‌లోడ్ చేసిన పాలసీ PDF ప్రకారం:"
+    },
+    "room_category": {
+      "any_room": "ఏ గది అయినా",
+      "single_private_ac": "సింగిల్ ప్రైవేట్ AC గది",
+      "twin_sharing": "ఇద్దరు ఉండే గది",
+      "shared": "షేర్డ్ గది"
+    }
+  },
+  "hi": {
+    "covered": {
+      "room": {
+        "title": "कमरा और नर्सिंग",
+        "detail": "कमरे का किराया, रहना और नर्सिंग"
+      },
+      "icu": {
+        "title": "ICU",
+        "detail": "ICU बेड का चार्ज"
+      },
+      "doctor": {
+        "title": "डॉक्टर और सर्जन",
+        "detail": "सर्जन, एनेस्थीसिया डॉक्टर और विशेषज्ञ की फ़ीस"
+      },
+      "ot": {
+        "title": "ऑपरेशन थिएटर",
+        "detail": "ऑपरेशन थिएटर के चार्ज"
+      },
+      "diagnostics": {
+        "title": "जाँच और स्कैन",
+        "detail": "भर्ती के दौरान लैब जाँच और स्कैन"
+      },
+      "medicines": {
+        "title": "दवाइयाँ",
+        "detail": "भर्ती के दौरान की दवाइयाँ"
+      },
+      "implants": {
+        "title": "इम्प्लांट",
+        "detail": "ऑपरेशन में लगने वाले स्टेंट, प्लेट जैसी चीज़ें"
+      },
+      "pre_post": {
+        "title": "भर्ती से पहले और बाद में",
+        "detail": "भर्ती से पहले की जाँच और छुट्टी के बाद की दवाइयाँ"
+      },
+      "ambulance": {
+        "title": "एम्बुलेंस",
+        "detail": "अस्पताल तक की एम्बुलेंस"
+      },
+      "day_care": {
+        "title": "डे-केयर इलाज",
+        "detail": "पॉलिसी में दिए गए 24 घंटे से कम वाले इलाज"
+      },
+      "consumables_rider": {
+        "title": "मेडिकल डिस्पोज़ेबल",
+        "detail": "दस्ताने, मास्क और गॉज़, सिर्फ़ तब जब आपके शेड्यूल में यह एंडोर्समेंट चालू हो"
+      }
+    },
+    "notes": {
+      "up_to_day": "{cap_inr} प्रतिदिन तक",
+      "percent_day": "बीमा राशि का {percent}% प्रतिदिन",
+      "no_daily_limit": "रोज़ की कोई सीमा नहीं",
+      "no_room_cut": "कमरा सीमा से महँगा हो तब भी कटौती नहीं",
+      "cut_with_room": "कमरा सीमा से महँगा हो तो इसमें भी कटौती",
+      "pre_post_days": "{pre_days} दिन पहले, {post_days} दिन बाद तक",
+      "up_to_claim": "हर क्लेम पर {limit_inr} तक",
+      "waiting_applies": "वेटिंग पीरियड लागू रहेगा",
+      "within_sum_insured": "बीमा राशि के अंदर",
+      "see_policy": "सीमा के लिए पॉलिसी देखें",
+      "see_schedule": "सीमा आपके पॉलिसी शेड्यूल पर लिखी है"
+    },
+    "not_covered": {
+      "waiting_procedure": {
+        "title": "{procedure} (अगर पॉलिसी नई है)",
+        "reason": "पॉलिसी शुरू होने के {months} महीने बाद ही पैसा मिलेगा"
+      },
+      "room_excess": {
+        "title": "सीमा से ऊपर का कमरे का किराया",
+        "reason": "{cap_inr} प्रतिदिन से ऊपर की पूरी रकम आप देंगे"
+      },
+      "consumables": {
+        "title": "डिस्पोज़ेबल सामान",
+        "reason": "दस्ताने, मास्क, सैनिटाइज़र जैसे IRDAI List-I के सामान का पैसा नहीं मिलता"
+      },
+      "consumables_unless_rider": {
+        "title": "डिस्पोज़ेबल सामान",
+        "reason": "दस्ताने, मास्क, सैनिटाइज़र जैसे IRDAI List-I के सामान का पैसा तभी मिलता है जब कंज़्यूमेबल्स राइडर चालू हो"
+      },
+      "registration": {
+        "title": "एडमिशन और रजिस्ट्रेशन चार्ज",
+        "reason": "इनका पैसा न मिलने वाली सूची में हैं"
+      },
+      "non_medical": {
+        "title": "खाना, नहाने-धोने का सामान, सफ़ाई",
+        "reason": "जो इलाज का हिस्सा नहीं, उसका पैसा नहीं मिलता"
+      },
+      "cosmetic": {
+        "title": "सुंदरता के लिए सर्जरी",
+        "reason": "हमेशा के लिए बाहर"
+      },
+      "dental": {
+        "title": "दाँतों का इलाज",
+        "reason": "दुर्घटना की वजह से न हो तो पैसा नहीं मिलता"
+      },
+      "experimental": {
+        "title": "प्रायोगिक इलाज",
+        "reason": "अप्रमाणित इलाज कवर नहीं है"
+      },
+      "self_inflicted": {
+        "title": "ख़ुद को पहुँचाई चोट",
+        "reason": "हमेशा के लिए बाहर"
+      },
+      "outside_india": {
+        "title": "भारत से बाहर इलाज",
+        "reason": "सिर्फ़ भारत में हुआ इलाज कवर है"
+      },
+      "maternity": {
+        "title": "मैटरनिटी और डिलीवरी",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "ambulance": {
+        "title": "एम्बुलेंस",
+        "reason": "कवर नहीं है, ऐसा लिखा है"
+      },
+      "investigation": {
+        "title": "बिना इलाज सिर्फ़ जाँच",
+        "reason": "सिर्फ़ चेक-अप या जाँच के लिए भर्ती होने पर पैसा नहीं मिलता"
+      },
+      "rest_cure": {
+        "title": "आराम के लिए भर्ती",
+        "reason": "बिना इलाज वाली देखभाल का पैसा नहीं मिलता"
+      },
+      "obesity": {
+        "title": "वज़न घटाने का इलाज",
+        "reason": "सख़्त मेडिकल शर्तें पूरी हों तभी पैसा मिलता है"
+      },
+      "gender_change": {
+        "title": "लिंग परिवर्तन का इलाज",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "hazardous_sports": {
+        "title": "पेशेवर या ख़तरनाक खेलों की चोट",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "breach_of_law": {
+        "title": "अपराध करते समय लगी चोट",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "excluded_providers": {
+        "title": "बीमा कंपनी के प्रतिबंधित अस्पताल",
+        "reason": "देख लें कि आपका अस्पताल उस सूची में न हो"
+      },
+      "substance_abuse": {
+        "title": "शराब या नशे की लत का इलाज",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "health_spas": {
+        "title": "स्पा और प्राकृतिक चिकित्सा केंद्र",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      },
+      "supplements": {
+        "title": "बिना पर्चे के सप्लीमेंट",
+        "reason": "विटामिन और टॉनिक का पैसा तभी मिलता है जब डॉक्टर ने इलाज में लिखे हों"
+      },
+      "refractive_error": {
+        "title": "नज़र ठीक करने का इलाज",
+        "reason": "पॉलिसी में लिखे नंबर से कम हो तो पैसा नहीं मिलता"
+      },
+      "infertility": {
+        "title": "बाँझपन का इलाज",
+        "reason": "इस पॉलिसी में कवर नहीं है"
+      }
+    },
+    "warnings": {
+      "initial_wait": "नई बीमारियाँ: {days} दिन का वेटिंग पीरियड",
+      "specific_wait": "सूची की सर्जरी: {months} महीने का वेटिंग पीरियड",
+      "ped_wait": "पहले से मौजूद बीमारी: {months} महीने का वेटिंग पीरियड",
+      "maternity_wait": "मैटरनिटी: {months} महीने का वेटिंग पीरियड",
+      "sub_limit": "{concept}: {limit_inr} तक",
+      "sub_limit_eye": "{concept}: हर आँख के लिए {limit_inr} तक",
+      "sub_limit_percent": "{concept}: बीमा राशि के {percent}% तक",
+      "copay": "को-पे: {percent}% आप देंगे",
+      "copay_age": "को-पे: {age} साल की उम्र से {percent}%",
+      "specific_wait_days": "सूची की बीमारियाँ: {days} दिन का वेटिंग पीरियड",
+      "initial_waived": "नई बीमारियाँ: कोई वेटिंग पीरियड नहीं",
+      "specific_waived": "सूची की सर्जरी: कोई वेटिंग पीरियड नहीं",
+      "ped_waived": "पहले से मौजूद बीमारी: कोई वेटिंग पीरियड नहीं"
+    },
+    "concepts": {
+      "cataract": "मोतियाबिंद का ऑपरेशन",
+      "joint_replacement": "जोड़ बदलने का ऑपरेशन",
+      "robotic_knee": "रोबोटिक घुटना बदलना",
+      "robotic_surgery": "रोबोटिक सर्जरी",
+      "hernia": "हर्निया का ऑपरेशन",
+      "gallstones": "पित्त की पथरी का ऑपरेशन",
+      "kidney_stones": "गुर्दे की पथरी का इलाज",
+      "maternity": "मैटरनिटी"
+    },
+    "checklist": {
+      "preauth_timing": "कैशलेस मंज़ूरी अभी माँगें। आपकी पॉलिसी तय भर्ती के लिए {planned_hours} घंटे पहले, या इमरजेंसी में {emergency_hours} घंटे के अंदर सूचना माँगती है। कल भर्ती होना है तो आज ही फ़ोन करें।",
+      "preauth": "आज ही अपनी बीमा कंपनी या अस्पताल के बीमा (TPA) डेस्क को फ़ोन करके कैशलेस मंज़ूरी माँगें।",
+      "room_category": "बीमा (TPA) डेस्क से लिखित में पक्का करें कि आपका कमरा {cap_inr} प्रतिदिन या उससे कम का है।",
+      "room_category_unknown": "बीमा कंपनी से कमरे की रोज़ की सीमा पूछें, फिर बीमा (TPA) डेस्क से कमरे का दाम पक्का करें।",
+      "policy_start": "देखें कि आपकी पॉलिसी पहली बार कब शुरू हुई, ताकि पता चले कौन-से वेटिंग पीरियड पूरे हो चुके हैं।",
+      "estimate": "अस्पताल के बिलिंग डेस्क से ख़र्च का लिखित अनुमान लें।",
+      "id_card": "पॉलिसी या हेल्थ कार्ड, फ़ोटो पहचान पत्र और पासपोर्ट फ़ोटो साथ रखें।",
+      "doctor_note": "डॉक्टर का एडमिशन नोट साथ लाएँ, जिसमें बीमारी और होने वाला इलाज लिखा हो।",
+      "past_records": "पुराने पर्चे, जाँच रिपोर्ट और डिस्चार्ज के काग़ज़ साथ लाएँ।",
+      "discharge_docs": "छुट्टी से पहले मुहर वाला अंतिम बिल, हस्ताक्षर वाली डिस्चार्ज समरी और बैच नंबर वाले दवा बिल ले लें।"
+    },
+    "not_stated": {
+      "sum_insured": "बीमा राशि",
+      "room_cap": "कमरे की रोज़ की सीमा",
+      "icu_cap": "ICU की रोज़ की सीमा",
+      "copay": "को-पे",
+      "waiting_periods": "वेटिंग पीरियड",
+      "pre_post": "भर्ती से पहले और बाद का ख़र्च",
+      "ambulance": "एम्बुलेंस",
+      "day_care": "डे-केयर इलाज",
+      "cosmetic_dental": "कॉस्मेटिक और दाँतों का इलाज",
+      "preauth": "कैशलेस मंज़ूरी का समय"
+    },
+    "refusal": "इस पॉलिसी में “{procedure}” का ज़िक्र नहीं है। हमने न इसे कवर माना है, न कोई सीमा सोची है। भर्ती होने से पहले अपनी बीमा कंपनी से पूछें।",
+    "details": {
+      "policy_name": "पॉलिसी",
+      "insurer": "बीमा कंपनी",
+      "uin": "प्रोडक्ट कोड (UIN)",
+      "policy_number": "पॉलिसी नंबर",
+      "policyholder": "पॉलिसीधारक",
+      "insured_person": "बीमित व्यक्ति",
+      "period": "पॉलिसी की अवधि",
+      "first_start": "पॉलिसी पहली बार शुरू",
+      "persons_covered": "कितने लोग कवर हैं",
+      "cover_type": "कवर का प्रकार",
+      "premium": "प्रीमियम",
+      "tpa": "क्लेम संभालने वाली संस्था (TPA)",
+      "nominee": "नॉमिनी"
+    },
+    "excluded": "यह पॉलिसी “{procedure}” को कवर नहीं करती, इसलिए अनुमान में माना गया है कि बीमा कंपनी कुछ नहीं देगी। शर्त पढ़ें और भर्ती होने से पहले बीमा कंपनी से पूछें।",
+    "chat": {
+      "not_found": "अपलोड की गई पॉलिसी PDF में यह जानकारी नहीं मिली।",
+      "blocked": "मैं सिर्फ़ आपकी पॉलिसी से जुड़े सवालों के जवाब दे सकता हूँ। वह अनुरोध रोक दिया गया।",
+      "found": "इस बारे में यह लिखा है। नीचे दी गई पंक्तियाँ देखें।",
+      "found_excluded": "इसका पैसा नहीं मिलता। नीचे दी गई पंक्तियाँ देखें।",
+      "room_amount": "कमरे के किराए की सीमा {cap_inr} प्रतिदिन है।",
+      "formula": "यह {sum_inr} की बीमा राशि का {percent}% है।",
+      "room_percent": "कमरे के किराए की सीमा आपकी बीमा राशि का {percent}% प्रतिदिन है।",
+      "at_most": "यह {cap_inr} प्रतिदिन से ज़्यादा नहीं हो सकती।",
+      "any_room": "आप कोई भी कमरा चुनें, पॉलिसी में इसकी सीमा नहीं है।",
+      "room_category": "आप जिस कमरे के हक़दार हैं: {category}।",
+      "proportionate": "महँगा कमरा लेने पर डॉक्टर और सर्जरी की फ़ीस में भी कटौती होती है।",
+      "icu_amount": "ICU के चार्ज की सीमा {cap_inr} प्रतिदिन है।",
+      "icu_percent": "ICU के चार्ज की सीमा आपकी बीमा राशि का {percent}% प्रतिदिन है।",
+      "icu_no_limit": "ICU के चार्ज पर रोज़ की कोई सीमा नहीं है।",
+      "copay": "मंज़ूर क्लेम का {percent}% आपको को-पे के रूप में देना होगा।",
+      "copay_age": "{age} साल की उम्र से {percent}% को-पे लगता है।",
+      "sum_insured": "बीमा राशि {sum_inr} है।",
+      "according": "अपलोड की गई पॉलिसी PDF के अनुसार:"
+    },
+    "room_category": {
+      "any_room": "कोई भी कमरा",
+      "single_private_ac": "सिंगल प्राइवेट AC कमरा",
+      "twin_sharing": "दो लोगों वाला कमरा",
+      "shared": "साझा कमरा"
+    }
+  }
+}

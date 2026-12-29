@@ -1,0 +1,14 @@
+{
+  "train_val_examples": 95,
+  "heldout_test_examples": 25,
+  "train_accuracy_pct": 100.0,
+  "heldout_routing_accuracy_pct": 96.0,
+  "per_tier_f1": {
+    "frontier_hosted": 0.9333,
+    "local_small_ft": 1.0,
+    "rag_pipeline": 0.9524
+  },
+  "vocab_size": 800,
+  "structural_features": 8,
+  "artifact_path": "/Users/dhanush/Desktop/GAAPE project!!!/ClaimSheild/training/artifacts/learned_router_v05.json"
+}

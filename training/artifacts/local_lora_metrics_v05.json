@@ -1,0 +1,14 @@
+{
+  "base_model": "google-bert/bert-base-uncased",
+  "lora_rank": 8,
+  "total_params": 109585158,
+  "trainable_params": 102918,
+  "trainable_pct": 0.0939,
+  "train_examples": 80,
+  "val_examples": 15,
+  "epochs": 14,
+  "final_train_loss": 0.0628,
+  "val_accuracy_pct": 73.33,
+  "train_seconds": 87.36,
+  "adapter_size_kb": 409.14
+}

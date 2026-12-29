@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "contains_phi": false,
+    "disclaimer": "100% SYNTHETIC FAKE DATA FOR COURSE 25CS2207E ACADEMIC TESTING ONLY. NO REAL PATIENT OR INSURER DATA."
+  },
+  "policy_number": "SYNTH-POL-2026-0001",
+  "product_name": "StarShield Gold Synthetic MediCare Plan",
+  "insurer_name": "BharatDemo Synthetic General Insurance Co. Ltd.",
+  "policyholder_id": "SYNTH-HOLDER-9901",
+  "policyholder_display_name": "Fictional Demo Policyholder",
+  "sum_insured_inr": 500000,
+  "inception_date": "2025-06-01",
+  "policy_period": "2025-06-01 to 2026-05-31",
+  "active_riders": [],
+  "clauses": [
+    {
+      "clause_id": "CL-3.1",
+      "title": "Room Rent & Proportionate Deduction",
+      "text": "Normal Room Rent (including boarding and nursing) is capped at 1% of Base Sum Insured per day (INR 5,000/day for INR 5,00,000 SI). ICU charges are covered up to actuals. If the insured occupies a room with rent higher than eligible entitlement, all associated medical expenses (surgeon fee, anaesthetist fee, medical practitioner visits, and OT/procedure charges) shall be deducted proportionately in the ratio (Actual Room Rent - Eligible Room Rent) / Actual Room Rent. Proportionate deduction shall NOT apply to pharmacy/medicines, diagnostics, medical implants, or ICU charges."
+    },
+    {
+      "clause_id": "CL-4.1",
+      "title": "Waiting Periods",
+      "text": "(a) Initial 30-Day Waiting Period: Illnesses contracted within 30 days of first policy inception are excluded, except accidental injuries. (b) Specific 24-Month Waiting Period: Cataract, hernia, hydrocele, Benign Prostatic Hypertrophy, kidney/gallbladder stones, and joint replacement carry a 24-month waiting period. (c) Pre-Existing Diseases (PED) 36-Month Waiting Period: Declared pre-existing conditions (including Type-2 Diabetes Mellitus and Essential Hypertension) are covered only after 36 months of continuous coverage."
+    },
+    {
+      "clause_id": "CL-5.2",
+      "title": "IRDAI Non-Payable Consumables (List-I)",
+      "text": "Items listed under IRDAI Guidelines Annexure-I List-I (including non-sterile examination gloves, face masks, hand sanitizer, admission/registration kits, thermometers, tissue rolls, baby/adult diapers, and toiletries) are non-payable unless the optional Consumables Shield Rider is endorsed on the Policy Schedule."
+    },
+    {
+      "clause_id": "CL-6.1",
+      "title": "Mandatory Claim Documentation",
+      "text": "Reimbursement claims require: (1) Signed & stamped final hospital bill with itemized breakup, (2) Signed Discharge Summary with admission/discharge timestamps and clinical course, (3) Original GST-compliant pharmacy invoices with batch numbers and expiry dates, (4) Original implant invoice and manufacturer barcode sticker for stents/prostheses, and (5) Medico-Legal Certificate (MLC) or FIR copy for Road Traffic Accident claims."
+    },
+    {
+      "clause_id": "CL-7.4",
+      "title": "Territorial Limits & Experimental Treatments",
+      "text": "Coverage is strictly restricted to inpatient hospitalization at registered hospitals within India. Unproven, experimental, or investigational therapies lacking ICMR approval are permanently excluded."
+    }
+  ]
+}

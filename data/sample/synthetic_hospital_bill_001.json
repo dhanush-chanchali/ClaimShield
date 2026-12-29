@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "contains_phi": false,
+    "disclaimer": "100% SYNTHETIC FAKE HOSPITAL BILL FOR COURSE 25CS2207E TESTING. NO REAL PHI."
+  },
+  "bill_id": "SYNTH-BILL-2026-1042",
+  "policy_number": "SYNTH-POL-2026-0001",
+  "hospital_name": "Lotus Synthetic Demo Multispecialty Hospital, Bengaluru (Fictional)",
+  "patient_reference_code": "SYNTH-PAT-0001",
+  "admission_date": "2026-03-10T09:00:00Z",
+  "discharge_date": "2026-03-13T11:00:00Z",
+  "diagnosis_synthetic": "Acute Appendicitis — Laparoscopic Appendectomy",
+  "documents_submitted": [
+    "signed_final_bill",
+    "signed_discharge_summary",
+    "gst_pharmacy_invoices",
+    "pathology_reports"
+  ],
+  "line_items": [
+    {
+      "line_no": 1,
+      "category": "room_rent",
+      "description": "Single Deluxe AC Room (3 days @ INR 8,000/day)",
+      "timestamp": "2026-03-10 to 2026-03-13",
+      "quantity": 3,
+      "unit_price_inr": 8000,
+      "amount_inr": 24000
+    },
+    {
+      "line_no": 2,
+      "category": "associated_medical",
+      "description": "Laparoscopic Surgeon Fee",
+      "timestamp": "2026-03-10T14:00:00Z",
+      "quantity": 1,
+      "unit_price_inr": 40000,
+      "amount_inr": 40000
+    },
+    {
+      "line_no": 3,
+      "category": "associated_medical",
+      "description": "Anaesthetist Charges",
+      "timestamp": "2026-03-10T14:00:00Z",
+      "quantity": 1,
+      "unit_price_inr": 12000,
+      "amount_inr": 12000
+    },
+    {
+      "line_no": 4,
+      "category": "diagnostics",
+      "description": "Complete Blood Count (CBC) Panel",
+      "timestamp": "2026-03-10T10:15:00Z",
+      "quantity": 1,
+      "unit_price_inr": 800,
+      "amount_inr": 800
+    },
+    {
+      "line_no": 5,
+      "category": "diagnostics",
+      "description": "Complete Blood Count (CBC) Panel",
+      "timestamp": "2026-03-10T10:15:00Z",
+      "quantity": 1,
+      "unit_price_inr": 800,
+      "amount_inr": 800
+    },
+    {
+      "line_no": 6,
+      "category": "consumables",
+      "description": "Nitrile Examination Gloves, Hand Sanitizer & Admission Kit",
+      "timestamp": "2026-03-10T09:30:00Z",
+      "quantity": 1,
+      "unit_price_inr": 2450,
+      "amount_inr": 2450
+    },
+    {
+      "line_no": 7,
+      "category": "pharmacy",
+      "description": "IV Antibiotics & Analgesics (GST Batch Verified)",
+      "timestamp": "2026-03-11T08:00:00Z",
+      "quantity": 1,
+      "unit_price_inr": 9500,
+      "amount_inr": 9500
+    }
+  ],
+  "total_billed_inr": 89550
+}

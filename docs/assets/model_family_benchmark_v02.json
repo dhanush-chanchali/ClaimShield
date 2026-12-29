@@ -1,0 +1,41 @@
+[
+  {
+    "family": "Encoder-Only (BERT)",
+    "model_name": "google-bert/bert-base-uncased",
+    "task_name": "Bill Line-Item Classification (5-class)",
+    "parameters_millions": 109.48,
+    "num_samples": 15,
+    "primary_metric_name": "Accuracy (%)",
+    "primary_metric_value": 100.0,
+    "secondary_metric_name": "Mean Cosine Margin",
+    "secondary_metric_value": 0.0944,
+    "mean_latency_ms": 26.42,
+    "sample_output": "'Luxury Private AC Room occupancy for 3 days' -> room_rent (expected=room_rent)"
+  },
+  {
+    "family": "Decoder-Only (GPT-2)",
+    "model_name": "distilbert/distilgpt2",
+    "task_name": "Policy Clause Explanation",
+    "parameters_millions": 81.91,
+    "num_samples": 6,
+    "primary_metric_name": "Keyword Overlap (%)",
+    "primary_metric_value": 2.3,
+    "secondary_metric_name": "Distinct-2 Diversity",
+    "secondary_metric_value": 1.0,
+    "mean_latency_ms": 559.63,
+    "sample_output": "In simple terms, this clause means that if you are an insurance policy holder or physician who has been in your coverage for more than two years (or less) of time with any type of "
+  },
+  {
+    "family": "Encoder-Decoder (Flan-T5)",
+    "model_name": "google/flan-t5-small",
+    "task_name": "Policy Clause Summarization",
+    "parameters_millions": 76.96,
+    "num_samples": 6,
+    "primary_metric_name": "Key-Term Retention (%)",
+    "primary_metric_value": 58.48,
+    "secondary_metric_name": "Compression Ratio",
+    "secondary_metric_value": 0.76,
+    "mean_latency_ms": 453.47,
+    "sample_output": "If the patient is a patient, the rate of room rent is capped at one percent of the sum insured per day. If the patient occupies a higher category room, the rate of"
+  }
+]

@@ -1,0 +1,17 @@
+# Keep local builds, secrets and data out of images. Without this the frontend image
+# would copy this machine's node_modules over the Linux install.
+.env
+.env.*
+!.env.example
+.venv*
+**/node_modules*
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info
+frontend/dist
+logs
+data/chroma
+data/policy_index
+.git

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "contains_phi": false,
+    "description": "Parallel English, Hindi, and Telugu synthetic health insurance clauses for CO1 Tokenizer & Cost Lab."
+  },
+  "clauses": [
+    {
+      "clause_id": "CL-RR-01",
+      "topic": "Room Rent Proportionate Deduction",
+      "en": "Normal room rent is capped at one percent of the sum insured per day. If the insured patient occupies a higher category room, associated surgeon and procedure charges will face proportionate deduction, excluding pharmacy medicines and diagnostics.",
+      "hi": "सामान्य कक्ष किराया प्रतिदिन बीमा राशि के एक प्रतिशत तक सीमित है। यदि बीमित रोगी उच्च श्रेणी का कमरा लेता है, तो संबंधित सर्जन और प्रक्रिया शुल्क में आनुपातिक कटौती की जाएगी, लेकिन फार्मेसी दवाएं और जांच इससे मुक्त रहेंगे।",
+      "te": "సాధారణ గది అద్దె రోజుకు బీమా మొత్తంలో ఒక శాతానికి పరిమితం చేయబడింది. బీమా పొందిన రోగి అధిక శ్రేణి గదిని ఎంచుకుంటే, సంబంధిత సర్జన్ మరియు శస్త్రచికిత్స ఛార్జీలపై దామాషా తగ్గింపు వర్తిస్తుంది, కానీ మందులు మరియు పరీక్షలకు మినహాయింపు ఉంటుంది."
+    },
+    {
+      "clause_id": "CL-WP-02",
+      "topic": "Pre-Existing Disease Waiting Period",
+      "en": "Expenses related to treatment of any pre-existing disease such as diabetes or hypertension shall be excluded until thirty-six months of continuous coverage have elapsed since the first policy inception date.",
+      "hi": "मधुमेह या उच्च रक्तचाप जैसी किसी भी पूर्व-विद्यमान बीमारी के उपचार से संबंधित खर्च पहली पॉलिसी प्रारंभ तिथि से छत्तीस महीने का निरंतर कवरेज पूरा होने तक देय नहीं होंगे।",
+      "te": "మధుమేహం లేదా అధిక రక్తపోటు వంటి ముందుగా ఉన్న వ్యాధుల చికిత్సకు సంబంధించిన ఖర్చులు మొదటి పాలసీ ప్రారంభ తేదీ నుండి ముప్పై ఆరు నెలల నిరంతర కవరేజ్ పూర్తయ్యే వరకు చెల్లించబడవు."
+    },
+    {
+      "clause_id": "CL-NP-03",
+      "topic": "IRDAI Non-Payable Consumables",
+      "en": "Routine hospital consumables listed under IRDAI guidelines including examination gloves, face masks, hand sanitizer, thermometers, and admission kits are non-payable unless an optional consumables rider is active.",
+      "hi": "आईआरडीएआई दिशानिर्देशों के अंतर्गत सूचीबद्ध सामान्य अस्पताल उपभोग्य वस्तुएं जैसे दस्ताने, फेस मास्क, हैंड सैनिटाइजर, थर्मामीटर और एडमिशन किट तब तक देय नहीं हैं जब तक वैकल्पिक कंज्यूमेबल्स राइडर सक्रिय न हो।",
+      "te": "ఐఆర్డీఏఐ మార్గదర్శకాల ప్రకారం జాబితా చేయబడిన చేతి తొడుగులు, ఫేస్ మాస్కులు, హ్యాండ్ శానిటైజర్, థర్మామీటర్లు మరియు అడ్మిషన్ కిట్లు వంటి సాధారణ ఆసుపత్రి వినియోగ వస్తువులకు ప్రత్యేక రైడర్ ఉంటే తప్ప చెల్లింపు వర్తించదు."
+    },
+    {
+      "clause_id": "CL-DC-04",
+      "topic": "Duplicate Billing & Package Audit",
+      "en": "Identical diagnostic investigations billed twice on the same timestamp or individual surgical consumables unbundled from an agreed all-inclusive surgical package will be disallowed during hospital bill audit.",
+      "hi": "एक ही समय पर दो बार बिल की गई समान पैथोलॉजी जांच या स्वीकृत सर्जिकल पैकेज से अलग करके जोड़े गए व्यक्तिगत सर्जिकल शुल्क अस्पताल बिल ऑडिट के दौरान अस्वीकार कर दिए जाएंगे।",
+      "te": "ఒకే సమయానికి రెండుసార్లు బిల్లు చేయబడిన ఒకే రకమైన పరీక్షలు లేదా ఒప్పందం కుదుర్చుకున్న సర్జికల్ ప్యాకేజీ నుండి విడిగా వసూలు చేసిన ఛార్జీలు ఆసుపత్రి బిల్లు ఆడిట్ సమయంలో తిరస్కరించబడతాయి."
+    },
+    {
+      "clause_id": "CL-MD-05",
+      "topic": "Mandatory Claim Documents",
+      "en": "Every reimbursement claim must include the signed discharge summary, itemized hospital final invoice, original tax pharmacy bills with batch numbers, and implant barcode stickers where stents or prostheses are used.",
+      "hi": "प्रत्येक प्रतिपूर्ति दावे के साथ हस्ताक्षरित डिस्चार्ज सारांश, विस्तृत अंतिम अस्पताल बिल, बैच नंबर सहित मूल फार्मेसी बिल और स्टेंट उपयोग होने पर इम्प्लांट बारकोड स्टिकर जमा करना अनिवार्य है।",
+      "te": "ప్రతి రీయింబర్స్‌మెంట్ క్లెయిమ్‌తో సంతకం చేసిన డిశ్చార్జ్ సమ్మరీ, పూర్తి ఆసుపత్రి తుది బిల్లు, బ్యాచ్ నంబర్లతో కూడిన అసలు ఫార్మసీ బిల్లులు మరియు స్టెంట్ వాడినట్లయితే ఇంప్లాంట్ బార్‌కోడ్ స్టిక్కర్ తప్పనిసరిగా జతచేయాలి."
+    },
+    {
+      "clause_id": "CL-EX-06",
+      "topic": "Territorial & Experimental Exclusions",
+      "en": "Medical treatment taken outside the geographical boundaries of India and unproven experimental therapies without regulatory clinical approval are permanently excluded under all sections of this policy.",
+      "hi": "भारत की भौगोलिक सीमाओं के बाहर लिया गया चिकित्सा उपचार और नियामक नैदानिक स्वीकृति के बिना अप्रमाणित प्रयोगात्मक उपचार इस पॉलिसी के सभी खंडों के अंतर्गत स्थायी रूप से वर्जित हैं।",
+      "te": "భారతదేశ భౌగోళిక సరిహద్దుల వెలుపల తీసుకున్న వైద్య చికిత్స మరియు నియంత్రణ సంస్థల ఆమోదం లేని ప్రయోగాత్మక చికిత్సలు ఈ పాలసీలోని అన్ని విభాగాల క్రింద శాశ్వతంగా మినహాయించబడ్డాయి."
+    }
+  ]
+}

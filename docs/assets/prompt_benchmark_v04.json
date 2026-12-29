@@ -1,0 +1,56 @@
+{
+  "evaluated_at_utc": "2026-12-28T17:16:28Z",
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "total_items": 35,
+  "tool_calls_logged": 16,
+  "results": [
+    {
+      "strategy": "zero_shot",
+      "backend": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_items": 35,
+      "json_validity_pct": 2.86,
+      "decision_accuracy_pct": 14.29,
+      "clause_accuracy_pct": 80.0,
+      "exact_inr_match_pct": 2.86,
+      "refusal_recall_pct": 0.0,
+      "hallucination_rate_pct": 14.29,
+      "mean_latency_ms": 1415.56
+    },
+    {
+      "strategy": "few_shot",
+      "backend": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_items": 35,
+      "json_validity_pct": 94.29,
+      "decision_accuracy_pct": 17.14,
+      "clause_accuracy_pct": 65.71,
+      "exact_inr_match_pct": 51.43,
+      "refusal_recall_pct": 0.0,
+      "hallucination_rate_pct": 17.14,
+      "mean_latency_ms": 1559.84
+    },
+    {
+      "strategy": "role_prompting",
+      "backend": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_items": 35,
+      "json_validity_pct": 88.57,
+      "decision_accuracy_pct": 20.0,
+      "clause_accuracy_pct": 62.86,
+      "exact_inr_match_pct": 54.29,
+      "refusal_recall_pct": 20.0,
+      "hallucination_rate_pct": 17.14,
+      "mean_latency_ms": 1843.96
+    },
+    {
+      "strategy": "role_plus_python_tools",
+      "backend": "v2-role+allowlisted-tools",
+      "total_items": 35,
+      "json_validity_pct": 100.0,
+      "decision_accuracy_pct": 100.0,
+      "clause_accuracy_pct": 100.0,
+      "exact_inr_match_pct": 91.43,
+      "refusal_recall_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "mean_latency_ms": 0.12
+    }
+  ]
+}

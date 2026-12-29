@@ -1,0 +1,144 @@
+{
+  "evaluated_at_utc": "2026-12-28T17:04:20Z",
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "supported_queries": 30,
+  "retriever_comparison": [
+    {
+      "label": "TF-IDF (1-2gram Cosine)",
+      "num_chunks": 24,
+      "hit_rate_at_1": 80.0,
+      "hit_rate_at_3": 100.0,
+      "hit_rate_at_5": 100.0,
+      "mrr": 0.9,
+      "ndcg_at_3": 0.9262,
+      "ndcg_at_5": 0.9262,
+      "mean_latency_ms": 0.212
+    },
+    {
+      "label": "BM25 (Okapi)",
+      "num_chunks": 24,
+      "hit_rate_at_1": 83.33,
+      "hit_rate_at_3": 100.0,
+      "hit_rate_at_5": 100.0,
+      "mrr": 0.9,
+      "ndcg_at_3": 0.9254,
+      "ndcg_at_5": 0.9254,
+      "mean_latency_ms": 0.217
+    },
+    {
+      "label": "Dense (all-MiniLM-L6-v2)",
+      "num_chunks": 24,
+      "hit_rate_at_1": 63.33,
+      "hit_rate_at_3": 86.67,
+      "hit_rate_at_5": 90.0,
+      "mrr": 0.7583,
+      "ndcg_at_3": 0.7806,
+      "ndcg_at_5": 0.7949,
+      "mean_latency_ms": 5.689
+    },
+    {
+      "label": "Hybrid RRF (BM25 + Dense)",
+      "num_chunks": 24,
+      "hit_rate_at_1": 73.33,
+      "hit_rate_at_3": 100.0,
+      "hit_rate_at_5": 100.0,
+      "mrr": 0.8333,
+      "ndcg_at_3": 0.8754,
+      "ndcg_at_5": 0.8754,
+      "mean_latency_ms": 5.906
+    }
+  ],
+  "chunk_ablation": [
+    {
+      "label": "Section-Aware 256 / 40",
+      "num_chunks": 48,
+      "hit_rate_at_1": 66.67,
+      "hit_rate_at_3": 93.33,
+      "hit_rate_at_5": 93.33,
+      "mrr": 0.7833,
+      "ndcg_at_3": 0.8218,
+      "ndcg_at_5": 0.8218,
+      "mean_latency_ms": 5.554
+    },
+    {
+      "label": "Section-Aware 512 / 80",
+      "num_chunks": 24,
+      "hit_rate_at_1": 63.33,
+      "hit_rate_at_3": 86.67,
+      "hit_rate_at_5": 90.0,
+      "mrr": 0.7583,
+      "ndcg_at_3": 0.7806,
+      "ndcg_at_5": 0.7949,
+      "mean_latency_ms": 5.584
+    },
+    {
+      "label": "Section-Aware 1024 / 160",
+      "num_chunks": 18,
+      "hit_rate_at_1": 63.33,
+      "hit_rate_at_3": 86.67,
+      "hit_rate_at_5": 90.0,
+      "mrr": 0.7528,
+      "ndcg_at_3": 0.7762,
+      "ndcg_at_5": 0.7905,
+      "mean_latency_ms": 5.595
+    },
+    {
+      "label": "Flat Sliding 512 / 80",
+      "num_chunks": 23,
+      "hit_rate_at_1": 6.67,
+      "hit_rate_at_3": 33.33,
+      "hit_rate_at_5": 46.67,
+      "mrr": 0.2133,
+      "ndcg_at_3": 0.2218,
+      "ndcg_at_5": 0.2763,
+      "mean_latency_ms": 5.58
+    }
+  ],
+  "hnsw_tradeoff": [
+    {
+      "index_label": "Exact Brute-Force Cosine",
+      "corpus_size": 264,
+      "hnsw_m": 0,
+      "search_ef": 0,
+      "recall_at_5_vs_exact": 100.0,
+      "hit_rate_at_3": 86.67,
+      "mean_latency_ms": 0.017
+    },
+    {
+      "index_label": "Chroma HNSW (ef=10)",
+      "corpus_size": 264,
+      "hnsw_m": 16,
+      "search_ef": 10,
+      "recall_at_5_vs_exact": 85.33,
+      "hit_rate_at_3": 70.0,
+      "mean_latency_ms": 0.512
+    },
+    {
+      "index_label": "Chroma HNSW (ef=50)",
+      "corpus_size": 264,
+      "hnsw_m": 16,
+      "search_ef": 50,
+      "recall_at_5_vs_exact": 98.0,
+      "hit_rate_at_3": 83.33,
+      "mean_latency_ms": 0.558
+    },
+    {
+      "index_label": "Chroma HNSW (ef=200)",
+      "corpus_size": 264,
+      "hnsw_m": 16,
+      "search_ef": 200,
+      "recall_at_5_vs_exact": 100.0,
+      "hit_rate_at_3": 86.67,
+      "mean_latency_ms": 0.622
+    }
+  ],
+  "refusal_calibration": {
+    "supported_count": 30,
+    "supported_mean_sim": 0.5968,
+    "supported_min_sim": 0.4536,
+    "unsupported_count": 5,
+    "unsupported_mean_sim": 0.4123,
+    "unsupported_max_sim": 0.4507,
+    "recommended_min_threshold": 0.42
+  }
+}

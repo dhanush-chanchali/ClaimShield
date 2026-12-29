@@ -1,0 +1,94 @@
+services:
+  gateway:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.gateway
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../../.env.example
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+      - RAG_SERVICE_URL=http://rag_service:8001
+      - MODEL_SERVICE_URL=http://model_service:8002
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - mongodb
+      - rag_service
+      - model_service
+    volumes:
+      - chroma_data:/app/data/chroma
+
+  rag_service:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.rag
+    ports:
+      - "8001:8001"
+    env_file:
+      - ../../.env.example
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - mongodb
+    volumes:
+      - chroma_data:/app/data/chroma
+
+  model_service:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.model
+    ports:
+      - "8002:8002"
+    env_file:
+      - ../../.env.example
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - OLLAMA_BASE_URL=http://ollama:11434
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - mongodb
+      - ollama
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.frontend
+    ports:
+      - "3000:8080"
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - gateway
+
+  mongodb:
+    image: mongo:7.0.15
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - mongo_data:/data/db
+
+  ollama:
+    image: ollama/ollama:0.5.4
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  mongo_data:
+  ollama_data:
+  chroma_data:

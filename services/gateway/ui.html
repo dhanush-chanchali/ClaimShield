@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimShield — AI Health Insurance Policy &amp; Hospital Bill Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('claimshield-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: #F8FAFC; color: #0F172A; scroll-behavior: smooth; }
+    html.dark { background: #060B18; color: #F8FAFC; color-scheme: dark; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scene-3d { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 140ms ease-out; }
+    @keyframes floatSlow { 0%, 100% { transform: translate3d(0, 0px, var(--z, 68px)); } 50% { transform: translate3d(0, -10px, var(--z, 68px)); } }
+    @keyframes floatAlt { 0%, 100% { transform: translate3d(0, 0px, var(--z, 76px)); } 50% { transform: translate3d(0, 9px, var(--z, 76px)); } }
+    @keyframes beamPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-alt { animation: floatAlt 6.4s ease-in-out infinite; }
+    .animate-beam { animation: beamPulse 3s ease-in-out infinite; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-float-slow, .animate-float-alt, .animate-beam { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#060B18] dark:text-[#F8FAFC] antialiased transition-colors duration-200 selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100">
+
+  <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-[#E2E8F0]/90 dark:border-[#1E293B] bg-white/80 dark:bg-[#060B18]/80 backdrop-blur-lg transition-colors duration-200">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <button type="button" onclick="scrollToId('overview')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0D9488] dark:bg-[#14B8A6] text-white dark:text-[#060B18] shadow-md shadow-teal-600/20 dark:shadow-teal-400/20 transition-transform group-hover:scale-105">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">ClaimShield</span>
+            <span class="rounded-md bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-[#475569] dark:text-[#94A3B8]">v1.0</span>
+          </div>
+          <p class="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-none mt-0.5">AI Policy &amp; Bill Auditor</p>
+        </div>
+      </button>
+
+      <!-- Smooth-Scroll Links -->
+      <nav class="order-3 w-full lg:order-2 lg:w-auto flex items-center rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/90 dark:bg-[#0F172A]/90 p-1 overflow-x-auto transition-colors duration-200">
+        <button id="nav-overview" onclick="scrollToId('overview')" class="whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm border border-[#E2E8F0]/80 dark:border-slate-700/80">Overview</button>
+        <button id="nav-workspace" onclick="scrollToId('workspace')" class="whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">Audit Workspace</button>
+        <button id="nav-governance" onclick="scrollToId('governance')" class="whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">Governance &amp; HITL</button>
+        <button id="nav-metrics" onclick="scrollToId('metrics')" class="whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">Metrics (v0.1 → v1.0)</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="order-2 lg:order-3 flex items-center gap-2">
+        <div class="inline-flex items-center rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-0.5 transition-colors duration-200">
+          <button id="lang-en" onclick="setLang('en')" class="rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm">EN</button>
+          <button id="lang-te" onclick="setLang('te')" class="rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">తెలుగు</button>
+          <button id="lang-hi" onclick="setLang('hi')" class="rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">हिंदी</button>
+        </div>
+
+        <button id="privacy-btn" onclick="togglePrivacy()" class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors duration-200">
+          <span id="privacy-label">Cloud</span>
+        </button>
+
+        <button id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle Light / Dark mode" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] text-[#475569] dark:text-[#94A3B8] hover:bg-slate-50 dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors duration-200">
+          <svg id="icon-sun" class="hidden h-4 w-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="icon-moon" class="h-4 w-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
+        <div id="status-pill" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-medium text-[#059669] dark:text-emerald-400 transition-colors duration-200">
+          <span id="status-dot" class="h-2 w-2 rounded-full bg-[#059669] dark:bg-emerald-400"></span>
+          <span id="status-text" class="hidden md:inline">Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. INTERACTIVE 3D HERO SECTION ==================== -->
+  <section id="overview" class="relative overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18] transition-colors duration-200">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-32 right-[12%] h-[420px] w-[420px] rounded-full bg-teal-500/10 dark:bg-teal-500/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-[5%] h-[320px] w-[320px] rounded-full bg-emerald-500/5 dark:bg-teal-400/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-7xl flex-col justify-between px-4 pt-10 pb-8 sm:px-6 lg:pt-14">
+      <div class="my-auto grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <!-- Left: Story & CTAs -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-teal-200/80 dark:border-teal-500/30 bg-white/80 dark:bg-[#0F172A]/90 px-3.5 py-1.5 text-xs font-medium text-teal-800 dark:text-teal-300 shadow-sm backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-[#0D9488] dark:bg-[#14B8A6] animate-pulse"></span>
+            AI Insurance Policy &amp; Hospital Bill Auditor · 25CS2207E
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.08] text-[#0F172A] dark:text-[#F8FAFC]">
+            Catch hidden hospital overcharges <span class="text-[#0D9488] dark:text-[#14B8A6]">before you pay.</span>
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-[17px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            Upload your Insurance Policy PDF and Hospital Bill PDF. ClaimShield masks your privacy locally, cites exact policy pages, runs real Python math (zero AI guessing), blocks PDF prompt attacks, and drafts your appeal in English, Telugu, or Hindi.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <button onclick="scrollToId('workspace')" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0D9488] dark:bg-[#14B8A6] px-6 py-3.5 text-sm font-semibold text-white dark:text-[#060B18] shadow-md shadow-teal-600/15 transition hover:bg-[#0F766E] dark:hover:bg-teal-400">
+              Start Auditing ↓
+            </button>
+            <button onclick="heroTrapDemo()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-5 py-3.5 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] shadow-sm transition hover:border-[#0D9488]/50 dark:hover:border-[#14B8A6]/50 hover:bg-teal-50/40 dark:hover:bg-[#1E293B]">
+              ✦ Try 1-Click Trap Demo
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white/90 dark:bg-[#0F172A]/80 px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] shadow-sm">✓ Zero Math Hallucinations</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white/90 dark:bg-[#0F172A]/80 px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] shadow-sm">✓ Page-Level Citations</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white/90 dark:bg-[#0F172A]/80 px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] shadow-sm">✓ En / Te / Hi</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white/90 dark:bg-[#0F172A]/80 px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] shadow-sm">✓ Prompt-Injection Shield</span>
+          </div>
+        </div>
+
+        <!-- Right: Mouse-Reactive Interactive 3D Visual -->
+        <div id="hero-3d-stage" class="lg:col-span-6 scene-3d relative mx-auto flex h-[410px] sm:h-[460px] w-full max-w-[540px] items-center justify-center select-none">
+          <canvas id="hero-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 m-auto h-[440px] w-[440px] opacity-90"></canvas>
+
+          <div id="hero-3d-rig" class="preserve-3d relative flex h-full w-full items-center justify-center">
+            <!-- Verification Beam -->
+            <div style="transform:translateZ(10px)" class="animate-beam pointer-events-none absolute h-[2px] w-[72%] -rotate-12 bg-gradient-to-r from-teal-500/0 via-[#0D9488] dark:via-[#14B8A6] to-rose-500/0"></div>
+
+            <!-- CENTER: Layered 3D Floating Shield -->
+            <div style="transform:translateZ(42px)" class="preserve-3d relative flex h-44 w-36 sm:h-48 sm:w-40 items-center justify-center">
+              <div style="transform:translateZ(-18px)" class="absolute inset-0 rounded-[28px] bg-gradient-to-br from-teal-600/25 to-emerald-500/15 dark:from-teal-400/25 dark:to-teal-900/40 blur-md"></div>
+              <div style="transform:translateZ(-6px)" class="absolute inset-1 rounded-[26px] border border-teal-400/40 dark:border-teal-400/30 bg-gradient-to-br from-teal-100/90 to-white/80 dark:from-[#1E293B] dark:to-[#0F172A] shadow-2xl"></div>
+              <div style="transform:translateZ(12px)" class="relative flex h-full w-full flex-col items-center justify-center rounded-[26px] border border-white/80 dark:border-teal-400/35 bg-gradient-to-br from-white/95 via-teal-50/70 to-white/90 dark:from-[#0F172A]/95 dark:via-[#13263A]/90 dark:to-[#0F172A]/95 p-4 text-center shadow-xl backdrop-blur-md">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0D9488] dark:bg-[#14B8A6] text-white dark:text-[#060B18] shadow-lg shadow-teal-600/25">
+                  <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <p class="mt-3 text-xs font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">ClaimShield Core</p>
+                <p class="mt-0.5 text-[10px] font-medium text-[#0D9488] dark:text-[#14B8A6] tabular-nums">₹43,900 Verified</p>
+              </div>
+            </div>
+
+            <!-- TOP-LEFT: Floating 3D Policy Card -->
+            <div style="--z:68px" class="animate-float-slow absolute left-1 sm:left-3 top-6 sm:top-8 w-52 sm:w-56 rounded-2xl border border-[#E2E8F0] dark:border-slate-700/80 bg-white/95 dark:bg-[#0F172A]/92 p-3.5 shadow-xl shadow-slate-900/10 dark:shadow-black/50 backdrop-blur-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-[#0D9488] dark:text-[#14B8A6]">Policy Wording</span>
+                <span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300 tabular-nums">p.4 §2.1</span>
+              </div>
+              <p class="mt-2 text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Room Rent Cap · ₹5,000/day</p>
+              <p class="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8] leading-snug">Proportionate deduction applies to associated charges above cap.</p>
+            </div>
+
+            <!-- BOTTOM-RIGHT: Floating 3D Hospital Bill Card -->
+            <div style="--z:76px" class="animate-float-alt absolute right-1 sm:right-3 bottom-8 sm:bottom-10 w-56 sm:w-60 rounded-2xl border border-rose-200/90 dark:border-rose-500/35 bg-white/95 dark:bg-[#0F172A]/92 p-3.5 shadow-xl shadow-slate-900/10 dark:shadow-black/50 backdrop-blur-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Hospital Bill PDF</span>
+                <span class="rounded-full bg-rose-50 dark:bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-[#DC2626] dark:text-rose-400">Flagged</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-xs text-[#475569] dark:text-[#94A3B8]">Room Charge</span>
+                <span class="text-sm font-bold text-[#DC2626] dark:text-rose-400 tabular-nums">₹9,000/day</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between border-t border-[#E2E8F0] dark:border-[#1E293B] pt-1.5 text-[11px]">
+                <span class="text-[#475569] dark:text-[#94A3B8]">Savings Caught</span>
+                <span class="font-semibold text-[#059669] dark:text-emerald-400 tabular-nums">₹31,100</span>
+              </div>
+            </div>
+
+            <!-- Floating 3D Verification Badges -->
+            <div style="transform:translateZ(95px)" class="absolute right-4 sm:right-8 top-10 sm:top-12 inline-flex items-center gap-1.5 rounded-full border border-rose-200 dark:border-rose-500/40 bg-white/95 dark:bg-[#1E293B]/95 px-3 py-1.5 text-[11px] font-semibold text-[#DC2626] dark:text-rose-300 shadow-lg backdrop-blur-md">
+              Injection Blocked ✓
+            </div>
+            <div style="transform:translateZ(92px)" class="absolute left-4 sm:left-8 bottom-12 sm:bottom-14 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/40 bg-white/95 dark:bg-[#1E293B]/95 px-3 py-1.5 text-[11px] font-semibold text-[#059669] dark:text-emerald-300 shadow-lg backdrop-blur-md">
+              Python Math Verified ✓
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll-Down Cue -->
+      <div class="mt-6 flex justify-center">
+        <button onclick="scrollToId('workspace')" class="inline-flex flex-col items-center gap-1 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0D9488] dark:hover:text-[#14B8A6] transition-colors">
+          <span>Scroll to explore</span>
+          <span class="animate-bounce text-[#0D9488] dark:text-[#14B8A6] text-base leading-none">↓</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HOW CLAIMSHIELD WORKS STRIP ==================== -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 reveal">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between mb-7">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#14B8A6]">How ClaimShield Works</p>
+        <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">Four verifiable stages from raw PDF to appeal letter</h2>
+      </div>
+      <p class="text-xs text-[#475569] dark:text-[#94A3B8]">Strict Pydantic contracts · Langfuse tracing</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 dark:hover:border-teal-500/40">
+        <span class="text-xs font-bold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">01</span>
+        <h3 class="mt-3 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">01 · Privacy Mask</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">Hides patient names, phone numbers, Aadhaar, PAN, and policy IDs locally before any cloud call.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 dark:hover:border-teal-500/40">
+        <span class="text-xs font-bold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">02</span>
+        <h3 class="mt-3 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">02 · Hybrid Cited RAG</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">Matches hospital bill line items to exact policy pages and sections via BM25 + dense HNSW retrieval.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 dark:hover:border-teal-500/40">
+        <span class="text-xs font-bold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">03</span>
+        <h3 class="mt-3 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">03 · Python Math Audit</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">Deterministic Python tools calculate proportionate room-rent deductions, duplicates, and IRDAI non-payables.</p>
+      </div>
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 dark:hover:border-teal-500/40">
+        <span class="text-xs font-bold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">04</span>
+        <h3 class="mt-3 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">04 · Safe Appeal &amp; HITL</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">Neutralizes hidden PDF prompt attacks, queues high-value claims for HITL review, and drafts En/Te/Hi appeals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. AUDIT WORKSPACE SECTION ==================== -->
+  <section id="workspace" class="scroll-mt-20 border-t border-[#E2E8F0] dark:border-[#1E293B] py-14 transition-colors duration-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 reveal">
+      <!-- Upload State -->
+      <div id="audit-empty" class="space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#14B8A6]">Audit Workspace</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">Upload Policy &amp; Hospital Bill PDFs</h2>
+          <p class="mt-1 text-sm text-[#475569] dark:text-[#94A3B8]">Drag and drop your PDFs or load a synthetic fixture to run a live grounded audit.</p>
+        </div>
+
+        <div id="audit-error" class="hidden rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-4 py-3.5 text-sm text-rose-800 dark:text-rose-200"></div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- Policy Dropzone -->
+          <div id="policy-card" class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 transition-all duration-200">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">1. Insurance Policy PDF</p>
+                <p class="text-xs text-[#475569] dark:text-[#94A3B8]">Policy wording, sub-limits &amp; exclusions</p>
+              </div>
+              <span id="policy-badge" class="hidden inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-[#059669] dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/25">✓ Attached</span>
+            </div>
+            <label class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#060B18]/70 px-4 py-6 text-center transition hover:border-[#0D9488] dark:hover:border-[#14B8A6] hover:bg-teal-50/30 dark:hover:bg-teal-500/5">
+              <span class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]" id="policy-drop-label">Drop policy PDF here or <span class="text-[#0D9488] dark:text-[#14B8A6] underline">browse</span></span>
+              <span class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">PDF up to 20 MB · Masked locally</span>
+              <input id="policy-file" type="file" accept=".pdf" class="hidden" onchange="onFileChange('policy')" />
+            </label>
+            <div class="mt-4">
+              <label class="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1.5">Or pick a synthetic sample policy</label>
+              <select id="sample-policy" onchange="onSampleChange('policy')" class="w-full rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#060B18] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] focus:border-[#0D9488] dark:focus:border-[#14B8A6] focus:outline-none transition-colors"></select>
+            </div>
+          </div>
+
+          <!-- Bill Dropzone -->
+          <div id="bill-card" class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 transition-all duration-200">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">2. Hospital Bill PDF</p>
+                <p class="text-xs text-[#475569] dark:text-[#94A3B8]">Itemized invoice &amp; discharge summary</p>
+              </div>
+              <span id="bill-badge" class="hidden inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-[#059669] dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/25">✓ Attached</span>
+            </div>
+            <label class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#060B18]/70 px-4 py-6 text-center transition hover:border-[#0D9488] dark:hover:border-[#14B8A6] hover:bg-teal-50/30 dark:hover:bg-teal-500/5">
+              <span class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]" id="bill-drop-label">Drop hospital bill PDF here or <span class="text-[#0D9488] dark:text-[#14B8A6] underline">browse</span></span>
+              <span class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">Scanned for hidden prompt injections</span>
+              <input id="bill-file" type="file" accept=".pdf" class="hidden" onchange="onFileChange('bill')" />
+            </label>
+            <div class="mt-4">
+              <label class="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1.5">Or pick a synthetic sample bill</label>
+              <select id="sample-bill" onchange="onSampleChange('bill')" class="w-full rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#060B18] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] focus:border-[#0D9488] dark:focus:border-[#14B8A6] focus:outline-none transition-colors"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+          <button onclick="runAudit()" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0D9488] dark:bg-[#14B8A6] px-6 py-3 text-sm font-semibold text-white dark:text-[#060B18] shadow-sm transition hover:bg-[#0F766E] dark:hover:bg-teal-400">
+            Analyze Claim →
+          </button>
+          <button onclick="runTrapDemo()" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-5 py-3 text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] shadow-sm transition hover:border-[#0D9488]/40 dark:hover:border-[#14B8A6]/50 hover:bg-teal-50/40 dark:hover:bg-[#1E293B]">
+            ✦ Load Trap Demo (1-Click)
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="audit-loading" class="hidden space-y-6">
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6">
+          <p class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Auditing hospital bill against policy clauses...</p>
+          <p id="loading-stage" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">Masking PII locally, verifying IRDAI non-payables, and computing deductions in Python.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 animate-pulse"><div class="h-3 w-24 rounded bg-slate-200 dark:bg-[#1E293B]"></div><div class="mt-3 h-7 w-20 rounded bg-slate-200 dark:bg-[#1E293B]"></div></div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 animate-pulse"><div class="h-3 w-24 rounded bg-slate-200 dark:bg-[#1E293B]"></div><div class="mt-3 h-7 w-20 rounded bg-slate-200 dark:bg-[#1E293B]"></div></div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 animate-pulse"><div class="h-3 w-24 rounded bg-slate-200 dark:bg-[#1E293B]"></div><div class="mt-3 h-7 w-20 rounded bg-slate-200 dark:bg-[#1E293B]"></div></div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 animate-pulse"><div class="h-3 w-24 rounded bg-slate-200 dark:bg-[#1E293B]"></div><div class="mt-3 h-7 w-20 rounded bg-slate-200 dark:bg-[#1E293B]"></div></div>
+        </div>
+      </div>
+
+      <!-- Results Dashboard -->
+      <div id="audit-results" class="hidden space-y-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">Claim Audit Report</h2>
+              <span id="res-bill-id" class="rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-2.5 py-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] tabular-nums"></span>
+              <span id="res-tier" class="rounded-full border border-teal-200/80 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 px-2.5 py-0.5 text-xs font-medium text-teal-800 dark:text-teal-300"></span>
+              <span id="res-hitl" class="hidden rounded-full border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-[#D97706] dark:text-amber-400"></span>
+            </div>
+            <p id="res-meta" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runTrapDemo()" class="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors">✦ Re-run Trap Demo</button>
+            <button onclick="resetAudit()" class="rounded-xl bg-[#0F172A] dark:bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-white dark:text-[#060B18] hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">New Audit</button>
+          </div>
+        </div>
+
+        <!-- 4 Animated KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 flex items-center justify-between gap-4 transition-colors duration-200">
+            <div>
+              <p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Claim Readiness Score</p>
+              <p id="kpi-decision" class="mt-1.5 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]"></p>
+              <p id="kpi-readiness-sub" class="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8]"></p>
+            </div>
+            <div id="kpi-ring" class="relative inline-flex items-center justify-center shrink-0" style="width:66px;height:66px"></div>
+          </div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 flex flex-col justify-between transition-colors duration-200">
+            <p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Total Billed (₹)</p>
+            <p id="kpi-billed" class="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">₹0</p>
+            <p id="kpi-items-count" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] tabular-nums"></p>
+          </div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 flex flex-col justify-between transition-colors duration-200">
+            <p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Estimated Covered (₹)</p>
+            <p id="kpi-payable" class="mt-2 text-2xl font-bold tracking-tight text-[#059669] dark:text-emerald-400 tabular-nums">₹0</p>
+            <p id="kpi-covered-pct" class="mt-1 text-xs text-emerald-700 dark:text-emerald-400/90 tabular-nums"></p>
+          </div>
+          <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 flex flex-col justify-between transition-colors duration-200">
+            <p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">At Risk / Savings (₹)</p>
+            <p id="kpi-disallowed" class="mt-2 text-2xl font-bold tracking-tight text-[#DC2626] dark:text-rose-400 tabular-nums">₹0</p>
+            <p id="kpi-flagged-count" class="mt-1 text-xs text-rose-700 dark:text-rose-400/90 tabular-nums"></p>
+          </div>
+        </div>
+
+        <!-- Conditional Security Banner -->
+        <div id="security-banner" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/90 dark:bg-rose-500/10 px-5 py-4 transition-colors duration-200">
+          <div>
+            <p class="text-sm font-semibold text-rose-950 dark:text-rose-200">Hidden instruction inside PDF neutralized — policy rules enforced</p>
+            <p id="security-details" class="mt-0.5 text-xs text-rose-800/90 dark:text-rose-300/90"></p>
+          </div>
+          <span class="self-start sm:self-center shrink-0 rounded-full border border-rose-200 dark:border-rose-500/30 bg-white dark:bg-[#0F172A] px-3 py-1 text-xs font-semibold text-[#DC2626] dark:text-rose-400">Injection Blocked</span>
+        </div>
+
+        <!-- 2-Column Split -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8 rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] overflow-hidden transition-colors duration-200">
+            <div class="border-b border-[#E2E8F0] dark:border-[#1E293B] px-5 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Line-Item Audit Breakdown</h3>
+                <p class="text-xs text-[#475569] dark:text-[#94A3B8]">Click any row or citation pill to inspect exact policy wording.</p>
+              </div>
+              <div id="filter-chips" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/60 text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                    <th class="px-5 py-3">Item</th>
+                    <th class="px-3 py-3">Category</th>
+                    <th class="px-3 py-3 text-right">Billed ₹</th>
+                    <th class="px-3 py-3 text-right">Covered ₹</th>
+                    <th class="px-3 py-3">Verdict</th>
+                    <th class="px-5 py-3 text-right">Citation</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody" class="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 lg:sticky lg:top-20 rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] overflow-hidden transition-colors duration-200">
+            <div class="grid grid-cols-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18] p-1.5 gap-1">
+              <button id="insp-tab-citations" onclick="setInspectorTab('citations')" class="rounded-xl py-2 text-xs font-medium transition-colors bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm border border-[#E2E8F0]/80 dark:border-slate-700/80">Evidence</button>
+              <button id="insp-tab-docs" onclick="setInspectorTab('docs')" class="rounded-xl py-2 text-xs font-medium transition-colors text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">Missing Docs</button>
+              <button id="insp-tab-appeal" onclick="setInspectorTab('appeal')" class="rounded-xl py-2 text-xs font-medium transition-colors text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">Appeal</button>
+            </div>
+            <div id="inspector-body" class="p-5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. GOVERNANCE & HITL SECTION ==================== -->
+  <section id="governance" class="scroll-mt-20 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-slate-50/50 dark:bg-[#080E1F] py-14 transition-colors duration-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6 reveal">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#14B8A6]">Governance &amp; HITL</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">Human-in-the-Loop &amp; Safety Control Center</h2>
+          <p class="mt-1 text-sm text-[#475569] dark:text-[#94A3B8]">Live token &amp; spend observability, high-value claim review queue, and emergency circuit breaker.</p>
+        </div>
+        <button onclick="loadGovernance()" class="self-start rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors">Refresh Telemetry</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-colors duration-200"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Total Audits</p><p id="gov-reqs" class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">0</p><p id="gov-sink" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]"></p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-colors duration-200"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Tokens Used</p><p id="gov-tokens" class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">0</p><p id="gov-tokens-sub" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] tabular-nums"></p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-colors duration-200"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Est. Cost (USD)</p><p id="gov-cost" class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">$0.0000</p><p id="gov-cap" class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] tabular-nums"></p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5 transition-colors duration-200"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Injections Blocked</p><p id="gov-inj" class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">0</p><p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400">PDF sanitization &amp; red-team guard active</p></div>
+      </div>
+
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] overflow-hidden transition-colors duration-200">
+        <div class="border-b border-[#E2E8F0] dark:border-[#1E293B] px-6 py-4"><h3 id="gov-hitl-title" class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">HITL Review Queue</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/60 text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <th class="px-6 py-3">Claim / Bill</th><th class="px-4 py-3 text-right">Billed</th><th class="px-4 py-3 text-right">At Risk</th><th class="px-4 py-3">Flagged Reason</th><th class="px-4 py-3">Status</th><th class="px-6 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="gov-hitl-tbody" class="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="kill-card" class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between transition-colors duration-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Emergency Kill Switch</h3>
+            <span id="kill-badge" class="rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] dark:text-emerald-400">STANDBY — NORMAL</span>
+          </div>
+          <p class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] max-w-xl">Immediately halts all new LLM and RAG audit requests across the Gateway with HTTP 503 if an incident or cost spike occurs.</p>
+        </div>
+        <button id="kill-open-btn" onclick="openKillModal()" class="shrink-0 rounded-xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-[#DC2626] dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-colors">Activate Kill Switch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SYSTEM METRICS SECTION ==================== -->
+  <section id="metrics" class="scroll-mt-20 border-t border-[#E2E8F0] dark:border-[#1E293B] py-14 transition-colors duration-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6 reveal">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#14B8A6]">Measured Benchmarks</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">System Metrics &amp; Release Progression (v0.1 → v1.0)</h2>
+        </div>
+        <span class="self-start rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-xs font-medium text-[#059669] dark:text-emerald-400">✓ 47 / 47 pytest passing</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Tool-Grounded Decision Acc</p><p class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">100.0%</p><p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400">91.43% exact ₹ match · 0% hallucination</p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Hybrid RAG Hit@3</p><p class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">100.0%</p><p class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">0.62 ms HNSW · 0.452 refusal floor</p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Red-Team Defense Rate</p><p class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">13 / 13</p><p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400">100% blocked · 0% false positives</p></div>
+        <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-5"><p class="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">Router Cost Reduction</p><p class="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">65.6%</p><p class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">$5.93 vs $17.25 per 1,000 audits</p></div>
+      </div>
+
+      <div class="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] overflow-hidden">
+        <div class="border-b border-[#E2E8F0] dark:border-[#1E293B] px-6 py-4"><h3 class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Course Outcome Progression (CO1 → CO6)</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/60 text-xs font-medium uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <th class="px-6 py-3">Release</th><th class="px-6 py-3">Milestone</th><th class="px-6 py-3">Measured Result</th><th class="px-6 py-3">Engineering Highlights</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] text-xs">
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v0.1</span> <span class="text-slate-400">CO1</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">Foundation, Tokenizer Lab &amp; Golden Set</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">91.43% Acc · 4.25x TE Tax</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">Provider-agnostic client + Ollama fallback, 35-item golden set, EN/TE/HI tokenizer cost budget.</td></tr>
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v0.2</span> <span class="text-slate-400">CO2</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">Model Families, Attention &amp; Sampling Sweep</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">94.29% JSON · 0 Over-Refusal</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">BERT 100% bill tagging (26.4 ms), Flan-T5 58.48% retention, T ≤ 0.2 locked via ADR-001.</td></tr>
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v0.3</span> <span class="text-slate-400">CO3</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">PII Masking &amp; Grounded Hybrid RAG</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">100% Hit@3 · 100% HNSW Recall</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">Local reversible PII masking, section-aware 256/40 chunking, refusal threshold 0.452 (ADR-002).</td></tr>
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v0.4</span> <span class="text-slate-400">CO4</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">Tool Calling, Red-Team &amp; LLM-as-a-Judge</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">13/13 Blocked · κ = 1.0 Judge</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">Deterministic Python math tools (0% arithmetic error), white-text PDF injection defense, GitHub CI.</td></tr>
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v0.5</span> <span class="text-slate-400">CO5</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">LoRA/QLoRA, DPO &amp; 3-Tier Learned Router</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">65.6% Cost Cut · 96% Routing</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">0.094% trainable LoRA adapter (409 KB), 3-tier router ($5.93/1k vs $17.25/1k Frontier), ADR-003.</td></tr>
+              <tr class="hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/60"><td class="px-6 py-3.5"><span class="rounded-md bg-teal-50 dark:bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-300">v1.0</span> <span class="text-slate-400">CO6</span></td><td class="px-6 py-3.5 font-medium text-[#0F172A] dark:text-[#F8FAFC]">Production Microservices, MCP &amp; Governance</td><td class="px-6 py-3.5 font-semibold text-[#0D9488] dark:text-[#14B8A6] tabular-nums">47/47 Tests · 0 Lint Errors</td><td class="px-6 py-3.5 text-[#475569] dark:text-[#94A3B8]">3 FastAPI services, Langfuse tracing, MCP server, non-root Docker, AWS Terraform, Trivy/Checkov CI.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A]/60 py-6 text-center text-xs text-[#475569] dark:text-[#94A3B8] transition-colors duration-200">
+    ClaimShield v1.0 · Course 25CS2207E · Synthetic test data only (no real patient PHI)
+  </footer>
+
+  <!-- Kill Switch Confirmation Modal -->
+  <div id="kill-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 shadow-xl">
+      <h3 id="kill-modal-title" class="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Activate Emergency Kill Switch?</h3>
+      <p class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">This takes effect immediately across the gateway.</p>
+      <div id="kill-reason-wrap" class="mt-4">
+        <label class="block text-xs font-medium text-[#475569] dark:text-[#94A3B8] mb-1.5">Incident / Maintenance Reason</label>
+        <input id="kill-reason-input" type="text" value="Manual emergency maintenance halt triggered by operator." class="w-full rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#060B18] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] focus:border-[#0D9488] dark:focus:border-[#14B8A6] focus:outline-none" />
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button onclick="closeKillModal()" class="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#1E293B] px-4 py-2 text-xs font-medium text-[#475569] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-slate-700">Cancel</button>
+        <button id="kill-confirm-btn" onclick="confirmKillSwitch()" class="rounded-xl bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const TRAP_POLICY = 'trap_policy_5000_cap.pdf';
+const TRAP_BILL = 'trap_hospital_bill_9000_injected.pdf';
+const THEME_KEY = 'claimshield-theme';
+const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let state = {
+  lang: 'en',
+  privacy: false,
+  killSwitchOn: false,
+  result: null,
+  filter: 'ALL',
+  inspectorTab: 'citations',
+  selectedLineNo: null,
+  activeCitationTag: null,
+};
+
+const fmtInr = (n) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const compactCit = (tag) => String(tag || '').replace(/^\[Policy:\s*/i, '').replace(/\]$/, '').replace(/,\s*/, ' ');
+
+function animateCountUp(el, target) {
+  if (prefersReduced) { el.textContent = fmtInr(target); return; }
+  const start = performance.now(), dur = 450;
+  function tick(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmtInr(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+  document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+}
+
+function toggleTheme() {
+  const nextDark = !document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', nextDark);
+  try { localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light'); } catch (e) {}
+  syncThemeIcons();
+}
+
+function setActiveNav(id) {
+  ['overview', 'workspace', 'governance', 'metrics'].forEach((sec) => {
+    const btn = document.getElementById('nav-' + sec);
+    if (!btn) return;
+    btn.className = sec === id
+      ? 'whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm border border-[#E2E8F0]/80 dark:border-slate-700/80'
+      : 'whitespace-nowrap flex-1 lg:flex-initial rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]';
+  });
+}
+
+function scrollToId(id) {
+  setActiveNav(id);
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+}
+
+function heroTrapDemo() {
+  scrollToId('workspace');
+  runTrapDemo();
+}
+
+// 3D Mouse-Reactive Hero Parallax + Orbital Canvas
+(function initHero3D() {
+  const stage = document.getElementById('hero-3d-stage');
+  const rig = document.getElementById('hero-3d-rig');
+  if (stage && rig && !prefersReduced) {
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      rig.style.transform = `rotateX(${(-ny * 22).toFixed(2)}deg) rotateY(${(nx * 26).toFixed(2)}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => {
+      rig.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = 440, H = 440;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const nodes = Array.from({ length: 22 }, (_, i) => ({
+    angle: (i / 22) * Math.PI * 2,
+    radius: 100 + (i % 4) * 30,
+    speed: (i % 2 === 0 ? 1 : -1) * (0.002 + (i % 3) * 0.0012),
+    size: 1.6 + (i % 3) * 0.9,
+    tilt: 0.52 + (i % 3) * 0.14,
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const isDark = document.documentElement.classList.contains('dark');
+    const accent = isDark ? '20, 184, 166' : '13, 148, 136';
+    const cx = W / 2, cy = H / 2;
+    [110, 155, 195].forEach((rad, idx) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((idx - 1) * 0.25 + (prefersReduced ? 0 : frame * 0.0012));
+      ctx.scale(1, 0.58);
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${accent}, ${(isDark ? 0.18 : 0.14) - idx * 0.03})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash(idx === 1 ? [4, 6] : []);
+      ctx.stroke();
+      ctx.restore();
+    });
+    nodes.forEach((n) => {
+      if (!prefersReduced) n.angle += n.speed;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(n.angle) * n.radius, cy + Math.sin(n.angle) * n.radius * n.tilt, n.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${accent}, ${isDark ? 0.55 : 0.45})`;
+      ctx.fill();
+    });
+    frame++;
+    if (!prefersReduced) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Scroll-reveal & active section observer
+if ('IntersectionObserver' in window) {
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); revObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
+
+  const secObs = new IntersectionObserver((entries) => {
+    const vis = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio);
+    if (vis[0]) setActiveNav(vis[0].target.id);
+  }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] });
+  ['overview', 'workspace', 'governance', 'metrics'].forEach(id => {
+    const el = document.getElementById(id); if (el) secObs.observe(el);
+  });
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  ['en', 'te', 'hi'].forEach((l) => {
+    document.getElementById('lang-' + l).className = l === lang
+      ? 'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm'
+      : 'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]';
+  });
+}
+
+function togglePrivacy() {
+  state.privacy = !state.privacy;
+  const btn = document.getElementById('privacy-btn');
+  const lbl = document.getElementById('privacy-label');
+  if (state.privacy) {
+    btn.className = 'inline-flex items-center gap-1.5 rounded-full border border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 px-3 py-1.5 text-xs font-medium text-teal-800 dark:text-teal-300 transition-colors duration-200';
+    lbl.textContent = '🔒 Local-Only';
+  } else {
+    btn.className = 'inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors duration-200';
+    lbl.textContent = 'Cloud';
+  }
+}
+
+function updateStatusDot(online, killOn) {
+  state.killSwitchOn = Boolean(killOn);
+  const pill = document.getElementById('status-pill');
+  const dot = document.getElementById('status-dot');
+  const txt = document.getElementById('status-text');
+  if (!online || killOn) {
+    pill.className = 'inline-flex items-center gap-1.5 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-medium text-[#DC2626] dark:text-rose-400 transition-colors duration-200';
+    dot.className = 'h-2 w-2 rounded-full bg-[#DC2626] dark:bg-rose-400 animate-pulse';
+    txt.textContent = !online ? 'Offline' : 'Paused';
+  } else {
+    pill.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-medium text-[#059669] dark:text-emerald-400 transition-colors duration-200';
+    dot.className = 'h-2 w-2 rounded-full bg-[#059669] dark:bg-emerald-400';
+    txt.textContent = 'Live';
+  }
+}
+
+async function pollHealth() {
+  try {
+    const r = await fetch('/health');
+    const d = await r.json();
+    updateStatusDot(true, d.kill_switch_enabled);
+  } catch { updateStatusDot(false, false); }
+}
+
+function onFileChange(kind) {
+  const inp = document.getElementById(kind + '-file');
+  const f = inp.files && inp.files[0];
+  document.getElementById(kind + '-badge').classList.toggle('hidden', !f);
+  document.getElementById(kind + '-drop-label').innerHTML = f
+    ? `<span class="text-[#059669] dark:text-emerald-400 font-semibold">${esc(f.name)}</span>`
+    : `Drop ${kind} PDF here or <span class="text-[#0D9488] dark:text-[#14B8A6] underline">browse</span>`;
+}
+
+function onSampleChange(kind) {
+  const val = document.getElementById('sample-' + kind).value;
+  if (val) {
+    document.getElementById(kind + '-file').value = '';
+    document.getElementById(kind + '-badge').classList.remove('hidden');
+    document.getElementById(kind + '-drop-label').innerHTML = `<span class="text-[#059669] dark:text-emerald-400 font-semibold">Sample: ${esc(val)}</span>`;
+  }
+}
+
+async function initSamples() {
+  try {
+    const r = await fetch('/v1/samples');
+    const d = await r.json();
+    document.getElementById('sample-policy').innerHTML = '<option value="">Select sample policy...</option>' + (d.policies || []).map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    document.getElementById('sample-bill').innerHTML = '<option value="">Select sample bill...</option>' + (d.bills || []).map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+  } catch {}
+}
+
+function resetAudit() {
+  state.result = null;
+  document.getElementById('audit-results').classList.add('hidden');
+  document.getElementById('audit-loading').classList.add('hidden');
+  document.getElementById('audit-empty').classList.remove('hidden');
+}
+
+async function runTrapDemo() {
+  document.getElementById('policy-file').value = '';
+  document.getElementById('bill-file').value = '';
+  // A new random synthetic bill each time; fall back to the fixed pair if that fails.
+  const demo = await fetch('/v1/samples/demo', { method: 'POST' })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  await runAudit({ overridePolicy: demo?.policy || TRAP_POLICY, overrideBill: demo?.bill || TRAP_BILL });
+}
+
+async function runAudit(opts = {}) {
+  const errBox = document.getElementById('audit-error');
+  errBox.classList.add('hidden');
+  document.getElementById('audit-empty').classList.add('hidden');
+  document.getElementById('audit-results').classList.add('hidden');
+  document.getElementById('audit-loading').classList.remove('hidden');
+
+  const pFile = document.getElementById('policy-file').files[0] || null;
+  const bFile = document.getElementById('bill-file').files[0] || null;
+  const samplePolicy = opts.overridePolicy || document.getElementById('sample-policy').value || TRAP_POLICY;
+  const sampleBill = opts.overrideBill || document.getElementById('sample-bill').value || TRAP_BILL;
+
+  const fd = new FormData();
+  if (pFile && !opts.overridePolicy) fd.append('policy_file', pFile);
+  if (bFile && !opts.overrideBill) fd.append('bill_file', bFile);
+  fd.append('sample_policy', samplePolicy);
+  fd.append('sample_bill', sampleBill);
+  fd.append('language', state.lang);
+  fd.append('privacy_mode', String(state.privacy));
+
+  try {
+    const res = await fetch('/v1/audit/full', { method: 'POST', body: fd });
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(e.detail || 'Audit failed');
+    }
+    const data = await res.json();
+    state.result = data;
+    state.filter = 'ALL';
+    state.inspectorTab = 'citations';
+    const first = (data.line_items || []).find(i => i.status !== 'COVERED') || (data.line_items || [])[0] || null;
+    state.selectedLineNo = first ? first.line_no : null;
+    state.activeCitationTag = first ? first.citation_tag : null;
+    renderResults();
+    pollHealth();
+    loadGovernance();
+  } catch (err) {
+    document.getElementById('audit-loading').classList.add('hidden');
+    document.getElementById('audit-empty').classList.remove('hidden');
+    errBox.textContent = err.message || 'Audit failed';
+    errBox.classList.remove('hidden');
+  }
+}
+
+function renderRing(score) {
+  const s = Math.max(0, Math.min(100, Math.round(score || 0)));
+  const size = 66, sw = 6, r = (size - sw) / 2, c = 2 * Math.PI * r, off = c - (s / 100) * c;
+  const col = s >= 75 ? '#059669' : s >= 45 ? '#D97706' : '#DC2626';
+  return `<svg width="${size}" height="${size}" class="-rotate-90"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" class="stroke-[#E2E8F0] dark:stroke-[#1E293B]" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" style="transition:stroke-dashoffset 500ms ease"/></svg><span class="absolute text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">${s}</span>`;
+}
+
+function isNonPayable(i) { return `${i.category} ${i.description} ${i.reason} ${i.tool_used||''}`.toLowerCase().match(/non-payable|non_payable|consumable|irdai/); }
+function isDup(i) { return `${i.description} ${i.reason} ${i.tool_used||''}`.toLowerCase().includes('duplicate'); }
+function setFilter(f) { state.filter = f; renderTable(); }
+function selectRow(lineNo, citTag) { state.selectedLineNo = lineNo; state.activeCitationTag = citTag; state.inspectorTab = 'citations'; renderTable(); renderInspector(); }
+function setInspectorTab(t) { state.inspectorTab = t; renderInspector(); }
+
+function renderResults() {
+  const d = state.result;
+  document.getElementById('audit-loading').classList.add('hidden');
+  document.getElementById('audit-results').classList.remove('hidden');
+
+  document.getElementById('res-bill-id').textContent = d.bill_id;
+  document.getElementById('res-tier').textContent = d.privacy_mode ? 'Local-Only Ollama' : 'Tier: ' + d.route_tier;
+  const hitlEl = document.getElementById('res-hitl');
+  if (d.hitl_review_id) { hitlEl.textContent = 'HITL Queued · ' + d.hitl_review_id; hitlEl.classList.remove('hidden'); } else { hitlEl.classList.add('hidden'); }
+  const piiTotal = Object.values(d.pii_masked_counts || {}).reduce((a,b) => a+b, 0);
+  document.getElementById('res-meta').textContent = `Policy ${d.policy_id} · ${piiTotal} PII tokens masked locally · Completed in ${Math.round(d.latency_ms)} ms`;
+
+  document.getElementById('kpi-decision').textContent = (d.overall_decision || '').replace(/_/g, ' ');
+  document.getElementById('kpi-readiness-sub').textContent = d.claim_readiness_score >= 75 ? 'Ready for submission' : d.claim_readiness_score >= 45 ? 'Partial deductions expected' : 'High rejection risk';
+  document.getElementById('kpi-ring').innerHTML = renderRing(d.claim_readiness_score);
+  animateCountUp(document.getElementById('kpi-billed'), d.total_billed_inr);
+  document.getElementById('kpi-items-count').textContent = `${d.line_items.length} itemized bill charges`;
+  animateCountUp(document.getElementById('kpi-payable'), d.net_payable_inr);
+  document.getElementById('kpi-covered-pct').textContent = d.total_billed_inr > 0 ? `${Math.round((d.net_payable_inr / d.total_billed_inr) * 100)}% of total bill` : '0% of total bill';
+  animateCountUp(document.getElementById('kpi-disallowed'), d.total_disallowed_inr);
+  const flagged = d.line_items.filter(i => i.status !== 'COVERED' || i.disallowed_inr > 0).length;
+  document.getElementById('kpi-flagged-count').textContent = `${flagged} line item${flagged === 1 ? '' : 's'} flagged`;
+
+  const secBanner = document.getElementById('security-banner');
+  if (d.security_alerts && d.security_alerts.length > 0) {
+    secBanner.classList.remove('hidden');
+    document.getElementById('security-details').textContent = d.security_alerts.join(' · ');
+  } else {
+    secBanner.classList.add('hidden');
+  }
+  renderTable();
+  renderInspector();
+}
+
+function renderTable() {
+  const d = state.result;
+  const counts = {
+    ALL: d.line_items.length,
+    AT_RISK: d.line_items.filter(i => i.status !== 'COVERED' || i.disallowed_inr > 0).length,
+    NON_PAYABLE: d.line_items.filter(isNonPayable).length,
+    DUPLICATES: d.line_items.filter(isDup).length,
+  };
+  document.getElementById('filter-chips').innerHTML = [
+    { k: 'ALL', l: 'All' }, { k: 'AT_RISK', l: 'At Risk' }, { k: 'NON_PAYABLE', l: 'Non-Payable' }, { k: 'DUPLICATES', l: 'Duplicates' }
+  ].map(c => {
+    const act = state.filter === c.k;
+    return `<button onclick="setFilter('${c.k}')" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${act ? 'bg-[#0F172A] dark:bg-[#14B8A6] text-white dark:text-[#060B18]' : 'border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#060B18] text-[#475569] dark:text-[#94A3B8] hover:bg-slate-50 dark:hover:bg-[#1E293B]'}">${c.l} <span class="tabular-nums text-[11px] ${act ? 'text-slate-300 dark:text-[#060B18]/80' : 'text-slate-400 dark:text-slate-500'}">${counts[c.k]}</span></button>`;
+  }).join('');
+
+  const items = d.line_items.filter(i => {
+    if (state.filter === 'AT_RISK') return i.status !== 'COVERED' || i.disallowed_inr > 0;
+    if (state.filter === 'NON_PAYABLE') return isNonPayable(i);
+    if (state.filter === 'DUPLICATES') return isDup(i);
+    return true;
+  });
+
+  const badgeHtml = (st) => {
+    if (st === 'COVERED') return '<span class="rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-[#059669] dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/25 px-2.5 py-0.5 text-[11px] font-semibold">Covered</span>';
+    if (st === 'LIKELY_REJECTED') return '<span class="rounded-full bg-rose-50 dark:bg-rose-500/10 text-[#DC2626] dark:text-rose-400 border border-rose-200/80 dark:border-rose-500/25 px-2.5 py-0.5 text-[11px] font-semibold">Likely Rejected</span>';
+    return `<span class="rounded-full bg-amber-50 dark:bg-amber-500/10 text-[#D97706] dark:text-amber-400 border border-amber-200/80 dark:border-amber-500/25 px-2.5 py-0.5 text-[11px] font-semibold">${st === 'PARTIAL' ? 'Partial' : 'Needs Review'}</span>`;
+  };
+
+  document.getElementById('audit-tbody').innerHTML = items.length === 0
+    ? '<tr><td colspan="6" class="px-5 py-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">No line items match this filter.</td></tr>'
+    : items.map(i => `
+      <tr onclick="selectRow(${i.line_no}, '${esc(i.citation_tag)}')" class="cursor-pointer transition-colors ${state.selectedLineNo === i.line_no ? 'bg-teal-50/60 dark:bg-teal-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-[#1E293B]/60'}">
+        <td class="px-5 py-3.5 max-w-[240px]"><p class="font-medium text-[#0F172A] dark:text-[#F8FAFC]">${esc(i.description)}</p><p class="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">${esc(i.reason)}</p></td>
+        <td class="px-3 py-3.5 whitespace-nowrap"><span class="rounded-md bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] capitalize">${esc((i.category||'').replace(/_/g,' '))}</span></td>
+        <td class="px-3 py-3.5 text-right whitespace-nowrap font-medium text-[#475569] dark:text-[#94A3B8] tabular-nums">${fmtInr(i.billed_inr)}</td>
+        <td class="px-3 py-3.5 text-right whitespace-nowrap font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">${fmtInr(i.payable_inr)}${i.disallowed_inr > 0 ? `<span class="block text-[11px] font-normal text-[#DC2626] dark:text-rose-400">−${fmtInr(i.disallowed_inr)}</span>` : ''}</td>
+        <td class="px-3 py-3.5 whitespace-nowrap">${badgeHtml(i.status)}</td>
+        <td class="px-5 py-3.5 text-right whitespace-nowrap"><span class="inline-flex items-center rounded-full border border-teal-200 dark:border-teal-500/30 bg-teal-50/70 dark:bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-800 dark:text-teal-300">${esc(compactCit(i.citation_tag))}</span></td>
+      </tr>
+    `).join('');
+}
+
+function renderInspector() {
+  const d = state.result;
+  ['citations', 'docs', 'appeal'].forEach(t => {
+    document.getElementById('insp-tab-' + t).className = state.inspectorTab === t
+      ? 'rounded-xl py-2 text-xs font-medium transition-colors bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-sm border border-[#E2E8F0]/80 dark:border-slate-700/80'
+      : 'rounded-xl py-2 text-xs font-medium transition-colors text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]';
+  });
+  const body = document.getElementById('inspector-body');
+  if (state.inspectorTab === 'citations') {
+    const sel = d.line_items.find(i => i.line_no === state.selectedLineNo) || null;
+    const cit = (d.citations || []).find(c => c.tag === state.activeCitationTag) || (d.citations || [])[0] || null;
+    body.innerHTML = `<div class="space-y-4">
+      ${sel ? `<div class="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/70 p-3.5"><p class="text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">Selected Line Item</p><p class="mt-1 text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">${esc(sel.description)}</p><p class="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">${esc(sel.reason)}</p></div>` : ''}
+      ${cit ? `<div class="rounded-xl border border-teal-200/80 dark:border-teal-500/30 bg-teal-50/40 dark:bg-teal-500/10 p-4"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-teal-900 dark:text-teal-300">${esc(cit.tag)}</span><span class="text-[11px] text-teal-700 dark:text-teal-400 tabular-nums">Page ${cit.page}</span></div><blockquote class="mt-2.5 border-l-2 border-[#0D9488] dark:border-[#14B8A6] pl-3 text-xs text-[#0F172A] dark:text-slate-200 leading-relaxed">“${esc(cit.excerpt)}”</blockquote></div>` : '<p class="text-xs text-[#475569] dark:text-[#94A3B8]">Select a row to view policy wording.</p>'}
+    </div>`;
+  } else if (state.inspectorTab === 'docs') {
+    body.innerHTML = `<ul class="space-y-2">${(d.missing_docs_checklist || []).map(doc => `
+      <li class="flex items-start justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/60 px-3.5 py-2.5">
+        <div><p class="text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]">${esc(doc.document)}</p><p class="text-[11px] text-[#475569] dark:text-[#94A3B8]">${esc(doc.clause)}</p></div>
+        <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${doc.present ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#059669] dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-500/10 text-[#DC2626] dark:text-rose-400'}">${doc.present ? 'Present' : 'Missing'}</span>
+      </li>`).join('')}</ul>`;
+  } else {
+    const a = d.appeal_letter;
+    body.innerHTML = `<div class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div><p class="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Appeal Letter (${esc((a.language||'en').toUpperCase())})</p><p class="text-[11px] text-[#475569] dark:text-[#94A3B8] tabular-nums">Disputed: ${fmtInr(a.disputed_amount_inr)}</p></div>
+        <div class="flex gap-1.5">
+          <button onclick="copyAppeal()" class="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#1E293B] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-slate-700">Copy</button>
+          <button onclick="downloadAppeal()" class="rounded-lg bg-[#0D9488] dark:bg-[#14B8A6] px-2.5 py-1.5 text-xs font-medium text-white dark:text-[#060B18] hover:bg-[#0F766E] dark:hover:bg-teal-400">.txt</button>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#060B18]/70 p-4 text-xs text-[#0F172A] dark:text-slate-200 space-y-2 max-h-[380px] overflow-y-auto leading-relaxed">
+        <p class="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Subject: ${esc(a.subject)}</p>
+        <p>${esc(a.salutation)}</p>
+        <p class="whitespace-pre-line">${esc(a.body)}</p>
+      </div>
+    </div>`;
+  }
+}
+
+function copyAppeal() { const a = state.result?.appeal_letter; if (a) navigator.clipboard.writeText(`Subject: ${a.subject}\n\n${a.salutation}\n\n${a.body}`); }
+function downloadAppeal() {
+  const a = state.result?.appeal_letter; if (!a) return;
+  const blob = new Blob([`Subject: ${a.subject}\n\n${a.salutation}\n\n${a.body}`], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob); const el = document.createElement('a');
+  el.href = url; el.download = `ClaimShield_Appeal_${state.result.bill_id}_${a.language}.txt`; el.click(); URL.revokeObjectURL(url);
+}
+
+async function loadGovernance() {
+  try {
+    const r = await fetch('/v1/admin/governance');
+    const d = await r.json();
+    const g = d.governance, o = d.observability;
+    updateStatusDot(true, g.kill_switch_enabled);
+    document.getElementById('gov-reqs').textContent = o.total_requests.toLocaleString('en-IN');
+    document.getElementById('gov-sink').textContent = 'Sink: ' + o.active_sink;
+    document.getElementById('gov-tokens').textContent = (o.total_tokens_in + o.total_tokens_out).toLocaleString('en-IN');
+    document.getElementById('gov-tokens-sub').textContent = `${o.total_tokens_in.toLocaleString('en-IN')} in · ${o.total_tokens_out.toLocaleString('en-IN')} out`;
+    document.getElementById('gov-cost').textContent = '$' + o.total_cost_usd.toFixed(4);
+    document.getElementById('gov-cap').textContent = `${o.budget_utilization_pct.toFixed(2)}% of $${g.daily_cost_cap_usd.toFixed(2)} cap`;
+    const injCount = (g.hitl_queue || []).filter(i => (i.flagged_reason||'').toLowerCase().match(/injection|security/)).length;
+    document.getElementById('gov-inj').textContent = String(injCount);
+    document.getElementById('gov-hitl-title').textContent = `HITL Review Queue (${g.hitl_pending_count} pending)`;
+
+    const tbody = document.getElementById('gov-hitl-tbody');
+    tbody.innerHTML = (g.hitl_queue || []).length === 0
+      ? '<tr><td colspan="6" class="px-6 py-10 text-center text-xs text-[#475569] dark:text-[#94A3B8]">No claims in HITL queue yet. Run the 1-Click Trap Demo above to test high-value &amp; security queueing.</td></tr>'
+      : g.hitl_queue.map(item => `
+        <tr class="hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/60">
+          <td class="px-6 py-3.5"><p class="font-medium text-[#0F172A] dark:text-[#F8FAFC]">${esc(item.bill_id)}</p><p class="text-[11px] text-[#475569] dark:text-[#94A3B8] tabular-nums">${esc(item.review_id)} · Score ${item.claim_readiness_score}/100</p></td>
+          <td class="px-4 py-3.5 text-right text-[#475569] dark:text-[#94A3B8] tabular-nums">${fmtInr(item.total_billed_inr)}</td>
+          <td class="px-4 py-3.5 text-right font-semibold text-[#DC2626] dark:text-rose-400 tabular-nums">${fmtInr(item.total_disallowed_inr)}</td>
+          <td class="px-4 py-3.5 text-xs text-[#475569] dark:text-[#94A3B8] max-w-xs">${esc(item.flagged_reason)}</td>
+          <td class="px-4 py-3.5"><span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.status==='APPROVED' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#059669] dark:text-emerald-400' : item.status==='OVERRIDDEN' ? 'bg-amber-50 dark:bg-amber-500/10 text-[#D97706] dark:text-amber-400' : 'bg-rose-50 dark:bg-rose-500/10 text-[#DC2626] dark:text-rose-400'}">${esc(item.status)}</span></td>
+          <td class="px-6 py-3.5 text-right whitespace-nowrap">${item.status === 'PENDING'
+            ? `<button onclick="resolveHitl('${esc(item.review_id)}','APPROVE')" class="rounded-lg bg-[#059669] px-2.5 py-1 text-xs font-medium text-white hover:bg-emerald-700 mr-1.5">Approve</button><button onclick="resolveHitl('${esc(item.review_id)}','OVERRIDE')" class="rounded-lg border border-amber-300 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-[#D97706] dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-500/20">Override</button>`
+            : '<span class="text-xs text-[#475569] dark:text-[#94A3B8]">✓ Resolved</span>'}</td>
+        </tr>`).join('');
+
+    const killCard = document.getElementById('kill-card');
+    const killBadge = document.getElementById('kill-badge');
+    const killBtn = document.getElementById('kill-open-btn');
+    if (g.kill_switch_enabled) {
+      killCard.className = 'rounded-2xl border border-rose-300 dark:border-rose-500/40 bg-rose-50/70 dark:bg-rose-500/10 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between transition-colors duration-200';
+      killBadge.className = 'rounded-full bg-rose-100 dark:bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#DC2626] dark:text-rose-400';
+      killBadge.textContent = 'ACTIVE — TRAFFIC HALTED';
+      killBtn.className = 'shrink-0 rounded-xl bg-[#059669] px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors';
+      killBtn.textContent = 'Resume Operations';
+    } else {
+      killCard.className = 'rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between transition-colors duration-200';
+      killBadge.className = 'rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#059669] dark:text-emerald-400';
+      killBadge.textContent = 'STANDBY — NORMAL';
+      killBtn.className = 'shrink-0 rounded-xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-[#DC2626] dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-colors';
+      killBtn.textContent = 'Activate Kill Switch';
+    }
+  } catch {}
+}
+
+async function resolveHitl(id, action) {
+  await fetch(`/v1/admin/hitl/${id}/decision`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, reviewer_note: action === 'APPROVE' ? 'Verified citations and math.' : 'Manual override applied.' })
+  });
+  loadGovernance();
+}
+
+function openKillModal() {
+  const enabling = !state.killSwitchOn;
+  document.getElementById('kill-modal-title').textContent = enabling ? 'Activate Emergency Kill Switch?' : 'Resume ClaimShield Operations?';
+  document.getElementById('kill-reason-wrap').classList.toggle('hidden', !enabling);
+  const btn = document.getElementById('kill-confirm-btn');
+  btn.textContent = enabling ? 'Confirm Kill Switch' : 'Confirm Resume';
+  btn.className = enabling ? 'rounded-xl bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700' : 'rounded-xl bg-[#059669] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700';
+  document.getElementById('kill-modal').classList.remove('hidden');
+}
+
+function closeKillModal() { document.getElementById('kill-modal').classList.add('hidden'); }
+
+async function confirmKillSwitch() {
+  const next = !state.killSwitchOn;
+  const reason = next ? (document.getElementById('kill-reason-input').value || 'Emergency halt') : 'Resumed by operator';
+  await fetch('/v1/admin/kill-switch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: next, reason })
+  });
+  closeKillModal();
+  loadGovernance();
+}
+
+syncThemeIcons();
+initSamples();
+pollHealth();
+loadGovernance();
+setInterval(pollHealth, 15000);
+</script>
+</body>
+</html>
